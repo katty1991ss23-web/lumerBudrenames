@@ -13,11 +13,11 @@
 9. КАЛЬКУЛЯТОР ВАРТОСТІ (#calculator)  [DESKTOP] + [PHONE]
 10. ПРОЄКТИ (.team-item)
 11. ВІДГУКИ (.testimonial)     [DESKTOP] + [PHONE]
-12. ФУТЕР / КОНТАКТИ           [DESKTOP] + [PHONE]
+12. ФУТЕР / КОНТАКТИ           [DESKTOP] + [MOBILE] + [PHONE]
 
    БРЕЙКПОІНТИ
    DESKTOP  ≥ 992px
-   MOBILE   ≤ 991.98px  (бургер-меню, hero)
+   MOBILE   ≤ 991.98px  (бургер-меню, hero, футер в одну колонку)
    PHONE    ≤ 767.98px  (центрування текстів, відступи)
    ===================================================================== */
 
@@ -1142,6 +1142,11 @@ body {
     height: 3rem;
 }
 
+/* [КНОПКА "ВІДЕО З ОБ'ЄКТА"] під каруселлю відгуків */
+.reviews-video {
+    margin-top: 40px;
+}
+
 /* ---------- [PHONE ≤ 767.98px] ---------- */
 @media (max-width: 767.98px) {
     .reviews-slider {
@@ -1166,11 +1171,23 @@ body {
     .testimonial-item p {
         font-size: 1.05rem !important;
     }
+
+    .reviews-video {
+        margin-top: 32px;
+    }
+
+    .reviews-video .btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px 24px !important;
+    }
 }
 
 
 /* =====================================================================
 12. ФУТЕР / КОНТАКТИ
+   Desktop: ліворуч лого, соцмережі, контакти, кнопка; праворуч — карта
+   Mobile:  карта → контакти → лого/соцмережі → кнопка/копірайт
    ===================================================================== */
 
 /* ---------- [DESKTOP + ЗАГАЛЬНЕ] ---------- */
@@ -1180,6 +1197,158 @@ body {
     background-image: none;
     animation: none;
     border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* Сітка футера: 2 колонки, карта займає всю праву частину */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "brand map"
+        "info  map"
+        "bottom map";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 56px;
+    align-items: start;
+    text-align: left;
+}
+
+.footer-brand  { grid-area: brand; }
+.footer-info   { grid-area: info; }
+.footer-map    { grid-area: map; }
+.footer-bottom { grid-area: bottom; align-self: end; }
+
+/* Соцмережі — ліворуч */
+.footer-social {
+    justify-content: flex-start;
+}
+
+.footer-social .btn {
+    margin-left: 0 !important;
+    margin-right: 8px !important;
+}
+
+/* [КОНТАКТИ] Адреса, телефони, пошта */
+.footer-info {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 22px 24px;
+    max-width: 540px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 20px;
+}
+
+.footer-info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bs-white);
+}
+
+.footer-info li:last-child {
+    margin-bottom: 0;
+}
+
+.footer-info li > i {
+    flex-shrink: 0;
+    width: 20px;
+    margin-top: 5px;
+    text-align: center;
+    color: var(--bs-primary);
+}
+
+.footer-info strong {
+    font-weight: 600;
+}
+
+.footer-info a {
+    color: var(--bs-white);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+/* [HOVER] */
+.footer-info a:hover {
+    color: #7ee8db;
+}
+
+/* Номер телефону не рветься посередині */
+.footer-phone {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* - [КАРТА] Інтерактивна Google-карта */
+.footer-map {
+    position: relative;
+    align-self: center;        /* замість stretch — не розтягується на всю висоту ряду */
+    width: 100%;
+    max-width: 420px;          /* обмежує ширину карти (став 350px, 400px тощо) */
+    height: 300px;             /* точна висота замість min-height: 440px */
+    margin: 0 auto; 
+    margin: 162px auto 0;           /* центрує карту в межах її колонки */
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background: var(--bs-secondary);
+}
+
+.footer-map iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+
+/* ---------- [MOBILE ≤ 991.98px] Порядок: карта → інфо → лого → кнопка ---------- */
+@media (max-width: 991.98px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "map"
+            "info"
+            "brand"
+            "bottom";
+        grid-template-rows: auto;
+        row-gap: 0;
+        text-align: center;
+    }
+
+    .footer-map {
+        min-height: 320px;
+        height: 320px;
+        margin-bottom: 28px;
+    }
+
+    .footer-info {
+        max-width: none;
+        margin: 0 0 36px;
+        text-align: left;
+    }
+
+    .footer-brand {
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-social .btn {
+        margin: 4px !important;
+    }
+
+    .footer-bottom {
+        align-self: auto;
+    }
 }
 
 /* ---------- [PHONE ≤ 767.98px] ---------- */
@@ -1195,5 +1364,19 @@ body {
     .footer h1 svg {
         width: 36px;
         height: 41px;
+    }
+
+    .footer-map {
+        min-height: 280px;
+        height: 280px;
+        border-radius: 20px;
+    }
+
+    .footer-info {
+        padding: 18px 16px;
+    }
+
+    .footer-info li {
+        font-size: 15px;
     }
 }
