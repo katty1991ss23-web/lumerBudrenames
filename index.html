@@ -77,47 +77,13 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarCollapse">
-                <!-- Основна навігація (7 пунктів + випадаючі списки) -->
+                <!-- Основна навігація: прості клікабельні розділи (без дропдаунів) -->
+                <!-- [ЗМІНА] У жодного пункту немає класу active при відкритті сторінки -->
                 <div class="navbar-nav mx-auto p-4 p-lg-0">
-                    <div class="nav-item dropdown">
-                        <a href="#services" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" data-i18n="nav_turnkey">Ремонт під ключ</a>
-                        <div class="dropdown-menu m-0">
-                            <a href="https://lumirbud.com.ua/remont-kvartir/" class="dropdown-item" data-i18n="nav_turnkey_1">Ремонт квартир</a>
-                            <a href="https://lumirbud.com.ua/remont-budinkiv/" class="dropdown-item" data-i18n="nav_turnkey_2">Ремонт будинків</a>
-                            <a href="https://lumirbud.com.ua/remont-komerciynoyi-neruhomosti/" class="dropdown-item" data-i18n="nav_turnkey_3">Ремонт комерційної нерухомості</a>
-                        </div>
-                    </div>
-
-                    <div class="nav-item dropdown">
-                        <a href="#services" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-i18n="nav_design">Дизайн-проєкт</a>
-                        <div class="dropdown-menu m-0">
-                            <a href="https://lumirbud.com.ua/realizovani-proekti/" class="dropdown-item" data-i18n="nav_design_1">Реалізовані проєкти</a>
-                            <a href="https://lumirbud.com.ua/vartist-vikonannya-dizayn-proektu/" class="dropdown-item" data-i18n="nav_design_2">Вартість виконання дизайн-проєкту</a>
-                            <a href="https://lumirbud.com.ua/vidi-dizayn-proektiv/" class="dropdown-item" data-i18n="nav_design_3">Види дизайн-проєктів</a>
-                        </div>
-                    </div>
-
-                    <div class="nav-item dropdown">
-                        <a href="#services" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-i18n="nav_build">Будівництво</a>
-                        <div class="dropdown-menu m-0">
-                            <a href="https://lumirbud.com.ua/proektuvannya-budinkiv-ta-kotedzhiv/" class="dropdown-item" data-i18n="nav_build_1">Проєктування будинків та котеджів</a>
-                            <a href="https://lumirbud.com.ua/vikonani-budivelni-proekti/" class="dropdown-item" data-i18n="nav_build_2">Виконані будівельні проєкти</a>
-                        </div>
-                    </div>
-
-                    <div class="nav-item dropdown">
-                        <a href="#services" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-i18n="nav_eng">Інженерія та безпека</a>
-                        <div class="dropdown-menu m-0">
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-bezpeki/" class="dropdown-item" data-i18n="nav_eng_1">Проєктування та встановлення систем безпеки</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-ventilyaciyi-ta-kondicionuvannya/" class="dropdown-item" data-i18n="nav_eng_2">Проєктування та встановлення систем вентиляції та кондиціонування</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-vodopostachannya-ta-vodovidvedennya/" class="dropdown-item" data-i18n="nav_eng_3">Проєктування та встановлення систем водопостачання та водовідведення</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-opalennya/" class="dropdown-item" data-i18n="nav_eng_4">Проєктування та встановлення систем опалення</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-pozhezhnih-sistem/" class="dropdown-item" data-i18n="nav_eng_5">Проєктування та встановлення пожежних систем</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-videosposterezhennya/" class="dropdown-item" data-i18n="nav_eng_6">Проєктування та встановлення систем відеоспостереження</a>
-                            <a href="https://lumirbud.com.ua/proektuvannya-ta-vstanovlennya-sistem-kontrolyu-dostupu/" class="dropdown-item" data-i18n="nav_eng_7">Проєктування та встановлення систем контролю доступу</a>
-                        </div>
-                    </div>
-
+                    <a href="#service-turnkey" class="nav-item nav-link" data-i18n="nav_turnkey">Ремонт під ключ</a>
+                    <a href="#service-design" class="nav-item nav-link" data-i18n="nav_design">Дизайн-проєкт</a>
+                    <a href="#service-build" class="nav-item nav-link" data-i18n="nav_build">Будівництво</a>
+                    <a href="#service-eng" class="nav-item nav-link" data-i18n="nav_eng">Інженерія та безпека</a>
                     <a href="#calculator" class="nav-item nav-link" data-i18n="nav_calc">Калькулятор вартості</a>
                     <a href="about.html" class="nav-item nav-link" data-i18n="nav_about">Про нас</a>
                     <a href="#contact" class="nav-item nav-link" data-i18n="nav_contacts">Контакти</a>
@@ -131,17 +97,15 @@
 
                 <!-- Мова + соцмережі (десктоп) -->
                 <div class="d-none d-lg-flex align-items-center gap-2">
-                    <div class="nav-item dropdown">
-                        <a href="#" id="lang-current" class="nav-link dropdown-toggle px-2 text-white" data-bs-toggle="dropdown">UA</a>
-                        <div class="dropdown-menu dropdown-menu-end m-0">
-                            <a href="#" id="lang-ua" class="dropdown-item active" data-lang="uk">UA</a>
-                            <a href="#" id="lang-en" class="dropdown-item" data-lang="en">EN</a>
-                        </div>
+                    <div class="lang-switch" role="group" aria-label="Мова">
+                        <a href="#" class="lang-link active" data-lang="uk">UA</a>
+                        <span class="lang-sep">/</span>
+                        <a href="#" class="lang-link" data-lang="en">EN</a>
                     </div>
-                    <a class="btn btn-sm btn-outline-primary border-2" href="#!" aria-label="Instagram">
+                    <a class="btn btn-sm btn-outline-primary border-2" href="https://www.instagram.com/lumirbud_company/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a class="btn btn-sm btn-outline-primary border-2" href="#!" aria-label="Telegram">
+                    <a class="btn btn-sm btn-outline-primary border-2" href="https://t.me/Lumirbud" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
                         <i class="fab fa-telegram"></i>
                     </a>
                 </div>
@@ -163,7 +127,7 @@
                         <p class="fs-5 mb-5 animated slideInDown" data-i18n="hero_1_desc">
                             Повний цикл робіт: від демонтажу до фінального прибирання.<span class="hero-extra"><br>Ви отримуєте готовий простір без зайвих клопотів.</span>
                         </p>
-                        <a href="#contact" class="btn btn-primary hero-cta py-3 px-5 animated slideInDown" data-i18n="hero_1_cta">Зв'язатись з нами</a>
+                        <a href="#contact" class="btn btn-primary hero-cta py-3 px-5 animated slideInDown" data-cta="Головний екран: Зв'язатись з нами" data-i18n="hero_1_cta">Зв'язатись з нами</a>
                     </div>
                 </div>
                 <div class="carousel-item">
@@ -179,7 +143,7 @@
                             Чіткі терміни, прозорий кошторис та контроль на кожному етапі.<br>
                             Від проєктування та інженерії до здачі об'єкта.
                         </p>
-                        <a href="#calculator" class="btn btn-primary hero-cta py-3 px-5 animated slideInDown" data-i18n="hero_2_cta">Розрахувати вартість</a>
+                        <a href="#calculator" class="btn btn-primary hero-cta py-3 px-5 animated slideInDown" data-cta="Головний екран: Розрахувати вартість" data-i18n="hero_2_cta">Розрахувати вартість</a>
                     </div>
                 </div>
             </div>
@@ -209,7 +173,7 @@
                 </div>
             </div>
 
-            <div class="service-item service-item-left">
+            <div id="service-turnkey" class="service-item service-item-left">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-5">
                         <div class="service-img p-5 wow fadeInRight" data-wow-delay="0.2s">
@@ -222,7 +186,7 @@
                             <p class="mb-4" data-i18n="srv_1_desc">
                                 Комплексне оздоблення квартир, будинків та комерційних площ. Демонтаж, чорнові й чистові роботи, контроль якості та фінальна підготовка простору до заселення.
                             </p>
-                            <a class="btn btn-outline-primary border-2 px-4" href="#contact">
+                            <a class="btn btn-outline-primary border-2 px-4" href="#contact" data-cta="Ремонт під ключ: Замовити розрахунок">
                                 <span data-i18n="srv_1_cta">Замовити розрахунок</span> <i class="fa fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -230,7 +194,7 @@
                 </div>
             </div>
 
-            <div class="service-item service-item-right">
+            <div id="service-design" class="service-item service-item-right">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-5 order-md-1 text-md-end">
                         <div class="service-img p-5 wow fadeInLeft" data-wow-delay="0.2s">
@@ -243,15 +207,15 @@
                             <p class="mb-4" data-i18n="srv_2_desc">
                                 Продумане планування, ергономіка, візуалізації та робоча документація, за якою будівельники працюють без зайвих питань і переробок.
                             </p>
-                            <a class="btn btn-outline-primary border-2 px-4" href="#contact">
-                                <span data-i18n="srv_2_cta">Обговорити проєкт</span> <i class="fa fa-arrow-right ms-1"></i>
+                            <a class="btn btn-outline-primary btn-gift border-2 px-4" href="#contact" data-cta="Дизайн-проєкт: Подарунок">
+                                <span data-i18n="srv_2_cta">Подарунок</span> <i class="fa fa-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="service-item service-item-left">
+            <div id="service-build" class="service-item service-item-left">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-5">
                         <div class="service-img p-5 wow fadeInRight" data-wow-delay="0.2s">
@@ -264,7 +228,7 @@
                             <p class="mb-4" data-i18n="srv_3_desc">
                                 Зведення об'єктів, добудов та конструкцій із дотриманням технології на кожному етапі — від фундаменту та стін до покрівлі й зовнішнього оздоблення.
                             </p>
-                            <a class="btn btn-outline-primary border-2 px-4" href="#contact">
+                            <a class="btn btn-outline-primary border-2 px-4" href="#contact" data-cta="Будівництво: Отримати консультацію">
                                 <span data-i18n="srv_3_cta">Отримати консультацію</span> <i class="fa fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -272,7 +236,7 @@
                 </div>
             </div>
 
-            <div class="service-item service-item-right">
+            <div id="service-eng" class="service-item service-item-right">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-5 order-md-1 text-md-end">
                         <div class="service-img p-5 wow fadeInLeft" data-wow-delay="0.2s">
@@ -285,7 +249,7 @@
                             <p class="mb-4" data-i18n="srv_4_desc">
                                 Проєктування та монтаж електрики, опалення, водопостачання, систем безпеки й автономності, щоб об'єкт працював стабільно та безпечно.
                             </p>
-                            <a class="btn btn-outline-primary border-2 px-4" href="#contact">
+                            <a class="btn btn-outline-primary border-2 px-4" href="#contact" data-cta="Інженерія та безпека: Дізнатись більше">
                                 <span data-i18n="srv_4_cta">Дізнатись більше</span> <i class="fa fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -563,13 +527,32 @@
     <!-- Footer / Contact Start -->
     <div id="contact" class="container-fluid bg-dark text-light footer py-5 wow fadeIn" data-wow-delay="0.1s">
         <div class="container py-5">
+
+            <!-- Заголовок футера по центру (такий самий стиль, як у інших блоків) -->
+            <div class="text-center">
+                <div class="title wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="title-center">
+                        <h5>LUMIRBUD</h5>
+                        <h1 data-i18n="ft_title">Контакти</h1>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-grid">
 
-                <!-- Лого + соцмережі -->
+                <!-- Соцмережі + маленький логотип (в один ряд) -->
                 <div class="footer-brand">
-                    <a href="index.html">
-                        <h1 class="display-4 mb-3 text-white text-uppercase d-inline-flex align-items-center">
-                            <svg class="me-2" width="44" height="50" viewBox="0 0 100 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <div class="footer-social d-flex">
+                        <a class="btn btn-lg-square btn-outline-primary border-2" href="https://www.instagram.com/lumirbud_company/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="btn btn-lg-square btn-outline-primary border-2" href="https://t.me/Lumirbud" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                    <a href="index.html" class="footer-logo-link" aria-label="LUMIRBUD">
+                        <h2 class="footer-logo mb-0 text-primary text-uppercase d-inline-flex align-items-center">
+                            <svg class="me-2" width="28" height="32" viewBox="0 0 100 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <polygon points="50,3 96,29.5 96,84.5 50,111 4,84.5 4,29.5" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
                                 <line x1="50" y1="7" x2="50" y2="33" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
                                 <line x1="36" y1="15" x2="36" y2="39" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
@@ -586,19 +569,11 @@
                                 <circle cx="50" cy="57" r="4.5" fill="currentColor"/>
                             </svg>
                             LUMIRBUD
-                        </h1>
+                        </h2>
                     </a>
-                    <div class="footer-social d-flex mb-4">
-                        <a class="btn btn-lg-square btn-outline-primary border-2 m-1" href="#!" aria-label="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a class="btn btn-lg-square btn-outline-primary border-2 m-1" href="#!" aria-label="Telegram">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                    </div>
                 </div>
 
-                <!-- Контактна інформація -->
+                <!-- Контактна інформація (сіра плашка) -->
                 <ul class="footer-info">
                     <li>
                         <i class="fa fa-location-dot"></i>
@@ -619,18 +594,17 @@
                     </li>
                 </ul>
 
-                <!-- Google-карта -->
+                <!-- Google-карта (навпроти плашки, така сама форма) -->
                 <div class="footer-map">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5074.954127213956!2d30.811455229741142!3d50.506687779701195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4d95cb73076e7%3A0x55482f6f4906f63d!2z0LLRg9C70LjRhtGPINCe0LvRjNC20LjRh9CwINCe0LvQtdCz0LAsIDM1LCDQkdGA0L7QstCw0YDQuCwg0JrQuNGX0LLRgdGM0LrQsCDQvtCx0LvQsNGB0YLRjCwgMDc0MDM!5e0!3m2!1suk!2sua!4v1795869911430!5m2!1suk!2sua" title="LUMIRBUD — Google Maps" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
-                
 
                 <!-- Заключна частина: кнопка + копірайт -->
                 <div class="footer-bottom">
                     <div class="mb-4">
-                        <a href="#contact" class="btn btn-primary py-2 px-4" data-i18n="footer_cta">Зв'язатись з нами</a>
+                        <a href="#contact" class="btn btn-primary py-2 px-4" data-cta="Футер: Зв'язатись з нами" data-i18n="footer_cta">Зв'язатись з нами</a>
                     </div>
-                    
+
                     <p class="mb-0" data-i18n="footer_copy">&copy; LUMIRBUD. Усі права захищено.</p>
                 </div>
 
@@ -638,6 +612,61 @@
         </div>
     </div>
     <!-- Footer / Contact End -->
+
+
+    <!-- Modal: заявка з кнопок call to action -->
+    <div id="cta-modal" class="cta-modal" role="dialog" aria-modal="true" aria-labelledby="cta-modal-title" aria-hidden="true">
+        <div class="cta-modal__dialog">
+            <button type="button" class="cta-modal__close" id="cta-close" aria-label="Закрити">
+                <i class="fa fa-xmark"></i>
+            </button>
+
+            <h2 id="cta-modal-title" class="cta-modal__logo text-primary text-uppercase d-inline-flex align-items-center">
+                <svg class="me-2" width="32" height="36" viewBox="0 0 100 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="50,3 96,29.5 96,84.5 50,111 4,84.5 4,29.5" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="50" y1="7" x2="50" y2="33" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="36" y1="15" x2="36" y2="39" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="64" y1="15" x2="64" y2="39" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="22" y1="23" x2="22" y2="75" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="78" y1="23" x2="78" y2="75" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="12" y1="33" x2="12" y2="81" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="88" y1="33" x2="88" y2="81" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="36" y1="75" x2="36" y2="99" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="50" y1="81" x2="50" y2="107" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="64" y1="75" x2="64" y2="99" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <polygon points="50,36 74,57 50,78 26,57" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M35 57C40 50 45 48 50 48C55 48 60 50 65 57C60 64 55 66 50 66C45 66 40 64 35 57Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                    <circle cx="50" cy="57" r="4.5" fill="currentColor"/>
+                </svg>
+                LUMIRBUD
+            </h2>
+
+            <p class="cta-modal__sub" data-i18n="modal_sub">Залиште ім'я та номер телефону, і ми зв'яжемося з вами.</p>
+
+            <form id="cta-form" class="cta-form" novalidate>
+                <div class="calc-field">
+                    <label for="cta-name" data-i18n="modal_name_label">Ім'я</label>
+                    <input id="cta-name" name="name" type="text" autocomplete="name"
+                        class="calc-input" placeholder="Ваше ім'я" data-i18n-ph="modal_name_ph" required>
+                </div>
+
+                <div class="calc-field">
+                    <label for="cta-phone" data-i18n="modal_phone_label">Номер телефону</label>
+                    <input id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                        class="calc-input" placeholder="+380 XX XXX XX XX" data-i18n-ph="modal_phone_ph" required>
+                </div>
+
+                <input type="text" name="website" class="calc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <button type="submit" id="cta-submit" class="btn btn-primary calc-submit">
+                    <span data-i18n="modal_btn">Надіслати</span>
+                </button>
+
+                <p id="cta-status" class="calc-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+    <!-- Modal End -->
 
 
     <!-- Back to Top -->
@@ -660,46 +689,27 @@
     <script>
         (function () {
             const DESKTOP = window.matchMedia("(min-width: 992px)");
+            const navLinks = document.querySelectorAll("#navbarCollapse .navbar-nav .nav-link");
 
-            // [DESKTOP] Блокуємо клікове відкриття дропдаунів Bootstrap:
-            // меню працюють лише по hover (CSS). Посилання (#services) при цьому спрацьовують як звичайно.
-            document.addEventListener("click", function (e) {
-                if (!DESKTOP.matches) return;
-                const toggle = e.target.closest('.navbar [data-bs-toggle="dropdown"]');
-                if (!toggle) return;
-                e.stopPropagation();
-                const href = toggle.getAttribute("href");
-                if (!href || href === "#") e.preventDefault();
-            }, true);
-
-            // [DESKTOP] Після кліку по пункту знімаємо фокус, щоб меню не залишалось відкритим
-            document.addEventListener("click", function (e) {
-                if (!DESKTOP.matches) return;
-                const item = e.target.closest(".navbar .dropdown-item");
-                if (item) item.blur();
+            // Клік по розділу: він стає активним, попередній повертається в звичайний стан
+            navLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    navLinks.forEach(function (l) { l.classList.remove("active"); });
+                    link.classList.add("active");
+                });
             });
 
-            // [MOBILE] Після вибору пункту меню — згортаємо бургер
-            // (кнопки дропдаунів та перемикач мови меню не закривають)
+            // [MOBILE] Після вибору розділу меню згортається
+            // (перемикач мови меню не закриває)
             document.addEventListener("click", function (e) {
                 if (DESKTOP.matches) return;
                 const link = e.target.closest("#navbarCollapse a");
-                if (!link || link.classList.contains("dropdown-toggle") || link.hasAttribute("data-lang")) return;
+                if (!link || link.hasAttribute("data-lang")) return;
                 const panel = document.getElementById("navbarCollapse");
                 if (panel && panel.classList.contains("show")) {
                     const inst = bootstrap.Collapse.getInstance(panel) || new bootstrap.Collapse(panel, { toggle: false });
                     inst.hide();
                 }
-            });
-
-            // При переході на десктоп прибираємо "залиплі" відкриті стани мобільного меню
-            DESKTOP.addEventListener("change", function (ev) {
-                if (!ev.matches) return;
-                document.querySelectorAll(".navbar .dropdown-menu.show").forEach(function (m) { m.classList.remove("show"); });
-                document.querySelectorAll('.navbar [data-bs-toggle="dropdown"]').forEach(function (t) {
-                    t.classList.remove("show");
-                    t.setAttribute("aria-expanded", "false");
-                });
             });
 
             // [ВІДГУКИ] Стрілки ‹ › для ручного гортання (десктоп + мобільні)
@@ -718,24 +728,9 @@
             uk: {
                 doc_title: "LUMIRBUD — Будівництво та ремонт під ключ",
                 nav_turnkey: "Ремонт під ключ",
-                nav_turnkey_1: "Ремонт квартир",
-                nav_turnkey_2: "Ремонт будинків",
-                nav_turnkey_3: "Ремонт комерційної нерухомості",
                 nav_design: "Дизайн-проєкт",
-                nav_design_1: "Реалізовані проєкти",
-                nav_design_2: "Вартість виконання дизайн-проєкту",
-                nav_design_3: "Види дизайн-проєктів",
                 nav_build: "Будівництво",
-                nav_build_1: "Проєктування будинків та котеджів",
-                nav_build_2: "Виконані будівельні проєкти",
                 nav_eng: "Інженерія та безпека",
-                nav_eng_1: "Проєктування та встановлення систем безпеки",
-                nav_eng_2: "Проєктування та встановлення систем вентиляції та кондиціонування",
-                nav_eng_3: "Проєктування та встановлення систем водопостачання та водовідведення",
-                nav_eng_4: "Проєктування та встановлення систем опалення",
-                nav_eng_5: "Проєктування та встановлення пожежних систем",
-                nav_eng_6: "Проєктування та встановлення систем відеоспостереження",
-                nav_eng_7: "Проєктування та встановлення систем контролю доступу",
                 nav_calc: "Калькулятор вартості",
                 nav_about: "Про нас",
                 nav_contacts: "Контакти",
@@ -752,7 +747,7 @@
                 srv_1_cta: "Замовити розрахунок",
                 srv_2_title: "Дизайн-проєкт",
                 srv_2_desc: "Продумане планування, ергономіка, візуалізації та робоча документація, за якою будівельники працюють без зайвих питань і переробок.",
-                srv_2_cta: "Обговорити проєкт",
+                srv_2_cta: "Подарунок",
                 srv_3_title: "Будівництво",
                 srv_3_desc: "Зведення об'єктів, добудов та конструкцій із дотриманням технології на кожному етапі — від фундаменту та стін до покрівлі й зовнішнього оздоблення.",
                 srv_3_cta: "Отримати консультацію",
@@ -777,6 +772,12 @@
                 calc_ok: "Дякуємо! Заявку отримано, ми зв'яжемося з вами найближчим часом.",
                 calc_err: "Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.",
                 calc_invalid: "Перевірте, будь ласка, виділені поля.",
+                modal_sub: "Залиште ім'я та номер телефону, і ми зв'яжемося з вами.",
+                modal_name_label: "Ім'я",
+                modal_name_ph: "Ваше ім'я",
+                modal_phone_label: "Номер телефону",
+                modal_phone_ph: "+380 XX XXX XX XX",
+                modal_btn: "Надіслати",
                 prj_kicker: "Об'єкти",
                 prj_heading: "Реалізовані проєкти",
                 prj_1: "Дизайн-проєкти",
@@ -806,6 +807,7 @@
                 rev_tag_eng: "Інженерія та безпека",
                 rev_tag_comm: "Комерційний об'єкт",
                 rev_video_btn: "Відео з об'єкта",
+                ft_title: "Контакти",
                 ft_office_label: "Офіс:",
                 ft_office_val: "м. Бровари, вул. Олега Ольжича 35",
                 ft_phone_label: "Телефон:",
@@ -816,24 +818,9 @@
             en: {
                 doc_title: "LUMIRBUD — Construction & Turnkey Renovation",
                 nav_turnkey: "Turnkey Renovation",
-                nav_turnkey_1: "Apartment Renovation",
-                nav_turnkey_2: "House Renovation",
-                nav_turnkey_3: "Commercial Property Renovation",
                 nav_design: "Design Project",
-                nav_design_1: "Completed Projects",
-                nav_design_2: "Design Project Cost",
-                nav_design_3: "Types of Design Projects",
                 nav_build: "Construction",
-                nav_build_1: "House & Cottage Design",
-                nav_build_2: "Completed Construction Projects",
                 nav_eng: "Engineering & Security",
-                nav_eng_1: "Design & Installation of Security Systems",
-                nav_eng_2: "Design & Installation of Ventilation & Air Conditioning Systems",
-                nav_eng_3: "Design & Installation of Water Supply & Drainage Systems",
-                nav_eng_4: "Design & Installation of Heating Systems",
-                nav_eng_5: "Design & Installation of Fire Safety Systems",
-                nav_eng_6: "Design & Installation of Video Surveillance Systems",
-                nav_eng_7: "Design & Installation of Access Control Systems",
                 nav_calc: "Cost Calculator",
                 nav_about: "About Us",
                 nav_contacts: "Contacts",
@@ -850,7 +837,7 @@
                 srv_1_cta: "Request Estimate",
                 srv_2_title: "Design Project",
                 srv_2_desc: "Thoughtful layout planning, ergonomics, 3D visuals, and working drawings so builders can work without guesswork or rework.",
-                srv_2_cta: "Discuss Project",
+                srv_2_cta: "Gift",
                 srv_3_title: "Construction",
                 srv_3_desc: "Building structures, extensions, and facilities following technology at every step — from foundation and walls to roofing and exterior finish.",
                 srv_3_cta: "Get Consultation",
@@ -875,6 +862,12 @@
                 calc_ok: "Thank you! Your request has been received, we will contact you shortly.",
                 calc_err: "Could not send. Please try again or call us.",
                 calc_invalid: "Please check the highlighted fields.",
+                modal_sub: "Leave your name and phone number and we will contact you.",
+                modal_name_label: "Name",
+                modal_name_ph: "Your name",
+                modal_phone_label: "Phone number",
+                modal_phone_ph: "+380 XX XXX XX XX",
+                modal_btn: "Send",
                 prj_kicker: "Portfolio",
                 prj_heading: "Completed Projects",
                 prj_1: "Design Projects",
@@ -904,6 +897,7 @@
                 rev_tag_eng: "Engineering & Security",
                 rev_tag_comm: "Commercial Property",
                 rev_video_btn: "Object Video",
+                ft_title: "Contacts",
                 ft_office_label: "Office:",
                 ft_office_val: "Brovary, 35 Oleh Olzhych St.",
                 ft_phone_label: "Phone:",
@@ -919,12 +913,7 @@
             document.documentElement.lang = lang;
             document.title = dict.doc_title;
 
-            // Оновлюємо індикатор мови в шапці та активний пункт (десктоп + мобільні)
-            const currentLabel = document.getElementById("lang-current");
-            if (currentLabel) {
-                currentLabel.textContent = lang === "en" ? "EN" : "UA";
-            }
-
+            // Активний перемикач мови (десктоп + мобільні)
             document.querySelectorAll("[data-lang]").forEach((item) => {
                 item.classList.toggle("active", item.dataset.lang === lang);
             });
@@ -953,7 +942,7 @@
             }
         }
 
-        // Навішуємо кліки на перемикачі UA / EN (десктопний дропдаун + мобільні кнопки)
+        // Навішуємо кліки на перемикачі UA / EN (десктоп + мобільні кнопки)
         document.addEventListener("DOMContentLoaded", () => {
             const savedLang = (() => {
                 try {
@@ -1099,6 +1088,201 @@
         });
     })();
 </script>
-</body>
+    <!-- Modal: усі кнопки call to action відкривають вікно з ім'ям і телефоном -->
+    <script>
+        (function () {
+            const modal = document.getElementById("cta-modal");
+            const form = document.getElementById("cta-form");
+            if (!modal || !form) return;
+
+            const root = document.documentElement;
+            const closeBtn = document.getElementById("cta-close");
+            const statusEl = document.getElementById("cta-status");
+            const btn = document.getElementById("cta-submit");
+            const btnText = btn.querySelector("span");
+            const WEB3FORMS_ACCESS_KEY = "01612118-9851-4d8c-ba0b-b1190055c1ef";
+
+            let source = "";
+            let lastFocus = null;
+            let closeTimer = null;
+            let freezeTimer = null;
+            let pausedBootstrap = null;   // hero-карусель, яку ми зупинили
+            let pausedOwl = [];           // owl-каруселі, які ми зупинили
+
+            function t(key) {
+                const lang = document.documentElement.lang === "en" ? "en" : "uk";
+                return (translations[lang] && translations[lang][key]) || translations.uk[key] || "";
+            }
+
+            function setStatus(msg, type) {
+                statusEl.textContent = msg;
+                statusEl.className = "calc-status" + (type ? " is-" + type : "");
+            }
+
+            // [ЗАМОРОЗКА] Сторінка за модалкою стоїть: без скролу, анімацій і каруселей
+            function freezePage() {
+                root.classList.add("cta-open");
+
+                try {
+                    // Bootstrap hero-карусель
+                    const hero = document.getElementById("header-carousel");
+                    if (hero && window.bootstrap && bootstrap.Carousel) {
+                        const inst = bootstrap.Carousel.getInstance(hero);
+                        if (inst) { inst.pause(); pausedBootstrap = inst; }
+                    }
+                    // Owl-каруселі (відгуки) — тільки якщо в них увімкнений автоплей
+                    pausedOwl = [];
+                    if (window.jQuery) {
+                        jQuery(".owl-carousel").each(function () {
+                            const data = jQuery(this).data("owl.carousel");
+                            if (data && data.settings && data.settings.autoplay) {
+                                jQuery(this).trigger("stop.owl.autoplay");
+                                pausedOwl.push(this);
+                            }
+                        });
+                    }
+                } catch (e) { /* не критично */ }
+            }
+
+            function unfreezePage() {
+                root.classList.remove("cta-open");
+
+                try {
+                    if (pausedBootstrap) { pausedBootstrap.cycle(); pausedBootstrap = null; }
+                    pausedOwl.forEach(function (el) { jQuery(el).trigger("play.owl.autoplay"); });
+                    pausedOwl = [];
+                } catch (e) { /* не критично */ }
+            }
+
+            function openModal(src, trigger) {
+                clearTimeout(closeTimer);
+                clearTimeout(freezeTimer);
+                source = src || "";
+                lastFocus = trigger || null;
+                setStatus("", "");
+                form.querySelectorAll(".calc-input").forEach(function (el) { el.classList.remove("is-invalid"); });
+
+                freezePage();
+
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+
+                // Фокус — після завершення анімації (щоб клавіатура на телефоні не рвала її)
+                setTimeout(function () {
+                    if (modal.classList.contains("show")) form.elements.name.focus({ preventScroll: true });
+                }, 420);
+            }
+
+            function closeModal() {
+                clearTimeout(closeTimer);
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+
+                // Сторінка "оживає" тільки коли модалка повністю зникла
+                freezeTimer = setTimeout(unfreezePage, 420);
+
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+
+            // Усі кнопки з атрибутом data-cta відкривають вікно
+            document.addEventListener("click", function (e) {
+                const trigger = e.target.closest("[data-cta]");
+                if (!trigger) return;
+                e.preventDefault();
+                openModal(trigger.getAttribute("data-cta"), trigger);
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            // Клік по затемненню поза вікном
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && modal.classList.contains("show")) closeModal();
+            });
+
+            form.querySelectorAll(".calc-input").forEach(function (el) {
+                el.addEventListener("input", function () { el.classList.remove("is-invalid"); });
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const f = form.elements;
+                const name = f.name.value.trim();
+                const phone = f.phone.value.trim();
+                const digits = phone.replace(/\D/g, "");
+
+                const bad = [];
+                if (name.length < 2) bad.push(f.name);
+                if (!/^\+?[\d\s()-]{10,20}$/.test(phone) || digits.length < 10 || digits.length > 15) {
+                    bad.push(f.phone);
+                }
+
+                form.querySelectorAll(".calc-input").forEach(function (el) { el.classList.remove("is-invalid"); });
+
+                if (bad.length) {
+                    bad.forEach(function (el) { el.classList.add("is-invalid"); });
+                    bad[0].focus();
+                    setStatus(t("calc_invalid"), "error");
+                    return;
+                }
+
+                // Приховане поле-пастка для ботів
+                if (f.website.value.trim() !== "") return;
+
+                btn.disabled = true;
+                btnText.textContent = t("calc_sending");
+                setStatus("", "");
+
+                const payload = {
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: "Нова заявка з кнопки LUMIRBUD",
+                    from_name: "LUMIRBUD — сайт",
+                    name: name,
+                    phone: phone,
+                    source: source,
+                    lang: document.documentElement.lang,
+                    message:
+                        "Нова заявка з кнопки LUMIRBUD\n" +
+                        "Кнопка: " + source + "\n" +
+                        "Ім'я: " + name + "\n" +
+                        "Телефон: " + phone,
+                    botcheck: false
+                };
+
+                fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(function (response) { return response.json(); })
+                .then(function (result) {
+                    if (result && result.success) {
+                        form.reset();
+                        setStatus(t("calc_ok"), "ok");
+                        closeTimer = setTimeout(closeModal, 3500);
+                    } else {
+                        console.error("Web3Forms error:", result);
+                        setStatus(t("calc_err"), "error");
+                    }
+                })
+                .catch(function (error) {
+                    console.error("Form submission error:", error);
+                    setStatus(t("calc_err"), "error");
+                })
+                .finally(function () {
+                    btn.disabled = false;
+                    btnText.textContent = t("modal_btn");
+                });
+            });
+        })();
+    </script>
+   </body>
 
 </html>
