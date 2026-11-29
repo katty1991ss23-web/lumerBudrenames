@@ -5,8 +5,8 @@
 1. КОЛЬОРИ (змінні)
 2. БАЗА (body, утиліти)
 3. КНОПКА "НАГОРУ" + СПІНЕР
-4. КНОПКИ (CTA)
-5. ШАПКА / НАВІГАЦІЯ      [DESKTOP] + [MOBILE]
+4. КНОПКИ (CTA) + жовта кнопка "Подарунок"
+5. ШАПКА / НАВІГАЦІЯ      [DESKTOP] + [MOBILE]   (без дропдаунів)
 6. HERO-КАРУСЕЛЬ          [DESKTOP] + [MOBILE]
 7. ЗАГОЛОВКИ СЕКЦІЙ (.title)  [DESKTOP] + [PHONE]
 8. ПОСЛУГИ (.service-item)    [DESKTOP] + [PHONE]
@@ -14,6 +14,8 @@
 10. ПРОЄКТИ (.team-item)
 11. ВІДГУКИ (.testimonial)     [DESKTOP] + [PHONE]
 12. ФУТЕР / КОНТАКТИ           [DESKTOP] + [MOBILE] + [PHONE]
+13. МОДАЛЬНЕ ВІКНО ЗАЯВКИ (call to action)  [ALL] + [PHONE]
+14. СТОРІНКА «ПРО НАС» (about.html)   ← тут ваші правки й новий контент
 
    БРЕЙКПОІНТИ
    DESKTOP  ≥ 992px
@@ -32,12 +34,20 @@
     --bs-dark-rgb: 20, 22, 25;
     --bs-secondary: #1c1f24;      /* Фон секцій та карток */
     --bs-secondary-rgb: 28, 31, 36;
+    --lb-gift: #ffc933;           /* Жовтий колір кнопки "Подарунок" */
+    --lb-gift-hover: #ffd75e;
 }
 
 
 /* =====================================================================
 02. БАЗА
    ===================================================================== */
+/* [БЕЗ ЗСУВУ] Місце під скролбар зарезервоване завжди: коли модалка блокує скрол,
+   сторінка, хедер і текст не рухаються ні на піксель */
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     background-color: var(--bs-dark);
     overflow-x: hidden;           /* [MOBILE FIX] прибирає зсув сторінки вправо */
@@ -180,9 +190,29 @@ body {
     color: #0e1114 !important;
 }
 
+/* [ЖОВТА КНОПКА "ПОДАРУНОК"] у блоці "Дизайн-проєкт" — заливка жовтим, форма та стрілка ті самі */
+.btn.btn-gift {
+    background-color: var(--lb-gift) !important;
+    border-color: var(--lb-gift) !important;
+    color: #1a1405 !important;
+    box-shadow: 0 4px 18px rgba(255, 201, 51, .25);
+}
+
+.btn.btn-gift:hover {
+    background-color: var(--lb-gift-hover) !important;
+    border-color: var(--lb-gift-hover) !important;
+    color: #1a1405 !important;
+    box-shadow: 0 6px 24px rgba(255, 215, 94, .45);
+    transform: translateY(-1px);
+}
+
+.btn.btn-gift:active {
+    transform: translateY(1px);
+}
+
 
 /* =====================================================================
-05. ШАПКА / НАВІГАЦІЯ
+05. ШАПКА / НАВІГАЦІЯ  (без дропдаунів: тільки клікабельні розділи)
    ===================================================================== */
 
 /* ---------- [DESKTOP + ЗАГАЛЬНЕ] ---------- */
@@ -226,58 +256,25 @@ body {
     transition: .3s;
 }
 
-.navbar .navbar-nav .nav-item:last-child .nav-link {
+.navbar .navbar-nav .nav-link:last-child {
     margin-right: 0;
 }
 
-/* [HOVER] Наведення та активний пункт */
-.navbar .navbar-nav .nav-link:hover,
+/* [АКТИВНИЙ РОЗДІЛ] колір змінюється тільки після кліку */
 .navbar .navbar-nav .nav-link.active {
     color: var(--bs-primary);
 }
 
-/* [КОЛІР] Випадаюче меню */
-.navbar .dropdown-menu {
-    background-color: var(--bs-secondary);
-    border: 1px solid rgba(255, 255, 255, .1);
-}
-
-.navbar .dropdown-item {
-    color: var(--bs-white);
-    font-size: 13px;
-    transition: .2s;
-}
-
-/* [HOVER ПУНКТУ / МОВИ] */
-.navbar .dropdown-item:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #7ee8db;
-}
-
-/* [ВИБРАНА МОВА / КЛІК] */
-.navbar .dropdown-item.active,
-.navbar .dropdown-item:active {
-    background-color: var(--bs-primary);
-    color: #0c0f12;
-    font-weight: 700;
-}
-
-/* [HOVER АКТИВНОЇ МОВИ] */
-.navbar .dropdown-item.active:hover {
-    background-color: #36c9b8;
-    color: #090c0e;
+/* [HOVER] легке наведення — тільки на пристроях з мишею (десктоп) */
+@media (min-width: 992px) and (hover: hover) {
+    .navbar .navbar-nav .nav-link:hover {
+        color: var(--bs-primary);
+    }
 }
 
 /* [ПРАВИЙ БЛОК] Мова, соцмережі */
 .navbar .d-lg-flex {
     flex-shrink: 0;
-}
-
-.navbar .d-lg-flex .nav-link {
-    padding: 8px 6px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
 }
 
 .navbar .d-lg-flex .btn {
@@ -295,17 +292,36 @@ body {
     justify-content: center;
 }
 
-/* [СТРІЛКА ДРОПДАУНА] Шрифт FA7 + запасні варіанти */
-.navbar .dropdown-toggle::after {
-    border: none;
-    content: "\f107";
-    font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
-    font-weight: 900;
-    vertical-align: middle;
-    margin-left: 5px;
-    font-size: 11px;
-    display: inline-block;
-    transition: transform .25s;
+/* [ПЕРЕМИКАЧ МОВИ — ДЕСКТОП] UA / EN простими посиланнями */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: 4px;
+}
+
+.lang-switch .lang-link {
+    padding: 8px 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bs-white);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.lang-switch .lang-link.active {
+    color: var(--bs-primary);
+}
+
+.lang-switch .lang-sep {
+    color: rgba(255, 255, 255, .3);
+    font-size: 13px;
+}
+
+@media (hover: hover) {
+    .lang-switch .lang-link:hover {
+        color: var(--bs-primary);
+    }
 }
 
 @media (max-width: 1399.98px) {
@@ -321,69 +337,6 @@ body {
     .navbar .d-lg-flex .btn {
         font-size: 12px;
         padding: 6px 13px;
-    }
-}
-
-/* ---------- [DESKTOP ≥ 992px] Дропдауни ТІЛЬКИ по hover ---------- */
-@media (min-width: 992px) {
-    .navbar.bg-dark .navbar-nav .nav-link {
-        padding: 14px 4px;
-    }
-
-    /* Закрите меню: невидиме і НЕ ловить курсор */
-    .navbar .nav-item .dropdown-menu {
-        display: block;
-        border: none;
-        margin-top: 0;
-        top: 140%;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: .35s;
-        /* Довгі назви пунктів: меню росте по змісту, але не ширше 380px */
-        width: max-content;
-        min-width: 240px;
-        max-width: 380px;
-    }
-
-    /* Довгі назви переносяться на новий рядок */
-    .navbar .nav-item .dropdown-item {
-        white-space: normal;
-        padding: 9px 18px;
-        line-height: 1.35;
-    }
-
-    /* Останнє велике меню (Інженерія та безпека) притиснуте праворуч — не вилазить за екран */
-    .navbar .navbar-nav > .nav-item.dropdown:nth-child(4) .dropdown-menu {
-        left: auto;
-        right: 0;
-    }
-
-    /* Меню мови залишається компактним */
-    .navbar .d-lg-flex .nav-item .dropdown-menu {
-        width: auto;
-        min-width: 10rem;
-    }
-
-    /* Відкрите меню: наведення мишею або навігація з клавіатури */
-    .navbar .nav-item:hover .dropdown-menu,
-    .navbar .nav-item:has(:focus-visible) .dropdown-menu {
-        top: 100%;
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transition: .35s;
-    }
-
-    /* [DESKTOP] Стрілка ⌄ перевертається при hover (меню, мова)
-       і повертається назад, коли курсор пішов */
-    .navbar .nav-item:hover > .dropdown-toggle::after,
-    .navbar .nav-item:has(:focus-visible) > .dropdown-toggle::after {
-        transform: rotate(180deg);
-    }
-
-    .navbar .nav-item:hover > .dropdown-toggle {
-        color: var(--bs-primary);
     }
 }
 
@@ -431,58 +384,15 @@ body {
     }
 
     /* Пункти меню — висота пальця (мін. 52px) */
-    .navbar .navbar-nav .nav-link,
-    .navbar.bg-dark .navbar-nav .nav-link {
+    .navbar .navbar-nav .nav-link {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         min-height: 52px;
         margin-right: 0;
         padding: 12px 4px;
         font-size: 15px;
         white-space: normal;
         border-bottom: 1px solid rgba(255, 255, 255, .06);
-    }
-
-    /* Стрілка праворуч, перевертається при відкритті */
-    .navbar .dropdown-toggle::after {
-        margin-left: auto;
-        padding-left: 12px;
-        font-size: 14px;
-    }
-
-    .navbar .dropdown-toggle[aria-expanded="true"]::after {
-        transform: rotate(180deg);
-    }
-
-    .navbar .dropdown-toggle[aria-expanded="true"] {
-        color: var(--bs-primary);
-    }
-
-    /* Випадаючий список всередині меню (не плаває, йде по потоку) */
-    .navbar .dropdown-menu {
-        position: static;
-        float: none;
-        width: 100%;
-        margin: 0 0 6px;
-        padding: 6px 0 6px 10px;
-        background: rgba(255, 255, 255, .04);
-        border: 0;
-        border-left: 2px solid var(--bs-primary);
-        border-radius: 0 12px 12px 0;
-        transform: none !important;
-    }
-
-    /* Пункти списку — мін. 48px висоти, довгі назви переносяться */
-    .navbar .dropdown-item {
-        display: flex;
-        align-items: center;
-        min-height: 48px;
-        padding: 12px 16px;
-        font-size: 15px;
-        line-height: 1.35;
-        white-space: normal;
-        border-radius: 10px;
     }
 
     /* [MOBILE] Перемикач мови UA / EN всередині бургер-меню */
@@ -864,7 +774,7 @@ body {
     box-shadow: 0 0 0 .2rem rgba(229, 103, 95, .18);
 }
 
-/* [ВИПАДАЮЧИЙ СПИСОК] Тип об'єкта нерухомості — стилі в дусі дропдаунів */
+/* [ВИПАДАЮЧИЙ СПИСОК] Тип об'єкта нерухомості — поле форми калькулятора */
 .calc-select {
     padding-right: 52px;
     cursor: pointer;
@@ -893,40 +803,6 @@ body {
 .calc-select option {
     background-color: var(--bs-secondary);
     color: var(--bs-white);
-}
-
-/* Кастомні пункти випадаючого списку (якщо використовується не нативний select) */
-.calc-dropdown-menu {
-    background-color: var(--bs-secondary);
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 16px;
-    padding: 6px;
-}
-
-.calc-dropdown-item {
-    color: var(--bs-white);
-    font-size: 14px;
-    border-radius: 10px;
-    padding: 9px 16px;
-    transition: .2s;
-    cursor: pointer;
-}
-
-.calc-dropdown-item:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #7ee8db;
-}
-
-.calc-dropdown-item.active,
-.calc-dropdown-item:active {
-    background-color: var(--bs-primary);
-    color: #0c0f12;
-    font-weight: 700;
-}
-
-.calc-dropdown-item.active:hover {
-    background-color: #36c9b8;
-    color: #090c0e;
 }
 
 /* Прибираємо стрілки у числовому полі */
@@ -1186,8 +1062,11 @@ body {
 
 /* =====================================================================
 12. ФУТЕР / КОНТАКТИ
-   Desktop: ліворуч лого, соцмережі, контакти, кнопка; праворуч — карта
-   Mobile:  карта → контакти → лого/соцмережі → кнопка/копірайт
+   Desktop: заголовок "Контакти" по центру;
+            ряд 1: соцмережі + маленький логотип (ліворуч);
+            ряд 2: сіра плашка з контактами | карта (однакова форма й висота);
+            ряд 3: кнопка + копірайт
+   Mobile:  заголовок → карта → контакти → соцмережі/лого → кнопка/копірайт
    ===================================================================== */
 
 /* ---------- [DESKTOP + ЗАГАЛЬНЕ] ---------- */
@@ -1199,51 +1078,76 @@ body {
     border-top: 1px solid rgba(255, 255, 255, .08);
 }
 
-/* Сітка футера: 2 колонки, карта займає всю праву частину */
+/* Сітка футера: 2 рівні колонки; плашка й карта стоять навпроти одна одної */
 .footer-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
-        "brand map"
-        "info  map"
-        "bottom map";
-    grid-template-rows: auto auto 1fr;
-    column-gap: 56px;
-    align-items: start;
+        "brand  brand"
+        "info   map"
+        "bottom bottom";
+    column-gap: 40px;
+    row-gap: 0;
+    align-items: stretch;
     text-align: left;
 }
 
 .footer-brand  { grid-area: brand; }
 .footer-info   { grid-area: info; }
 .footer-map    { grid-area: map; }
-.footer-bottom { grid-area: bottom; align-self: end; }
+.footer-bottom { grid-area: bottom; }
 
-/* Соцмережі — ліворуч */
+/* [РЯД] Соцмережі + маленький логотип в один ряд, ліворуч */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
 .footer-social {
-    justify-content: flex-start;
+    gap: 10px;
 }
 
 .footer-social .btn {
-    margin-left: 0 !important;
-    margin-right: 8px !important;
+    margin: 0 !important;
 }
 
-/* [КОНТАКТИ] Адреса, телефони, пошта */
+/* [МАЛЕНЬКИЙ ЛОГОТИП] у кольорі шапки */
+.footer-logo-link {
+    display: inline-flex;
+    margin-left: 6px;
+    text-decoration: none;
+}
+
+.footer-logo {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* [СІРА ПЛАШКА] Адреса, телефони, пошта — на всю ширину своєї колонки */
 .footer-info {
     list-style: none;
-    margin: 0 0 28px;
-    padding: 22px 24px;
-    max-width: 540px;
+    margin: 0;
+    padding: 32px 36px;
+    width: 100%;
+    max-width: none;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
-    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 24px;
 }
 
 .footer-info li {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     font-size: 16px;
     line-height: 1.6;
     color: var(--bs-white);
@@ -1282,15 +1186,12 @@ body {
     white-space: nowrap;
 }
 
-/* - [КАРТА] Інтерактивна Google-карта */
+/* [КАРТА] Така сама форма й висота, як у плашки; розтягується разом з нею */
 .footer-map {
     position: relative;
-    align-self: center;        /* замість stretch — не розтягується на всю висоту ряду */
     width: 100%;
-    max-width: 420px;          /* обмежує ширину карти (став 350px, 400px тощо) */
-    height: 300px;             /* точна висота замість min-height: 440px */
-    margin: 0 auto; 
-    margin: 162px auto 0;           /* центрує карту в межах її колонки */
+    min-height: 300px;
+    margin: 0;
     border-radius: 24px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, .1);
@@ -1306,9 +1207,12 @@ body {
     border: 0;
 }
 
+/* [КНОПКА + КОПІРАЙТ] під плашкою й картою */
+.footer-bottom {
+    margin-top: 36px;
+}
 
-
-/* ---------- [MOBILE ≤ 991.98px] Порядок: карта → інфо → лого → кнопка ---------- */
+/* ---------- [MOBILE ≤ 991.98px] Порядок: карта → інфо → лого/соцмережі → кнопка ---------- */
 @media (max-width: 991.98px) {
     .footer-grid {
         grid-template-columns: 1fr;
@@ -1317,37 +1221,33 @@ body {
             "info"
             "brand"
             "bottom";
-        grid-template-rows: auto;
-        row-gap: 0;
         text-align: center;
     }
 
     .footer-map {
-        min-height: 320px;
-        height: 320px;
-        margin-bottom: 28px;
+        min-height: 300px;
+        height: 300px;
+        margin-bottom: 24px;
     }
 
     .footer-info {
-        max-width: none;
-        margin: 0 0 36px;
+        min-height: 0;
+        padding: 24px 22px;
+        margin-bottom: 36px;
         text-align: left;
     }
 
     .footer-brand {
-        text-align: center;
-    }
-
-    .footer-social {
         justify-content: center;
+        margin-bottom: 28px;
     }
 
-    .footer-social .btn {
-        margin: 4px !important;
+    .footer-logo-link {
+        margin-left: 0;
     }
 
     .footer-bottom {
-        align-self: auto;
+        margin-top: 0;
     }
 }
 
@@ -1361,22 +1261,327 @@ body {
         font-size: 2rem;
     }
 
-    .footer h1 svg {
-        width: 36px;
-        height: 41px;
-    }
-
     .footer-map {
-        min-height: 280px;
-        height: 280px;
+        min-height: 260px;
+        height: 260px;
         border-radius: 20px;
     }
 
     .footer-info {
-        padding: 18px 16px;
+        padding: 20px 16px;
+        border-radius: 20px;
     }
 
     .footer-info li {
         font-size: 15px;
+    }
+}
+
+
+/* =====================================================================
+13. МОДАЛЬНЕ ВІКНО ЗАЯВКИ (усі кнопки call to action)
+   Затемнення всього екрану + вікно з лого, ім'ям, телефоном і кнопкою
+   [ПЛАВНІСТЬ] Анімація: затемнення з'являється повільніше (.4s),
+   вікно "виїжджає" з легким масштабом (.5s) з м'якою кривою.
+   Блюр фону прибрано — саме він давав ривки, особливо на телефонах.
+   ===================================================================== */
+
+/* ---------- [ALL] ---------- */
+
+/* [ЗАТЕМНЕННЯ] Накриває весь екран */
+.cta-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 9, 11, .86);
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+    transition: opacity .4s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .4s;
+}
+
+.cta-modal.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .4s cubic-bezier(.4, 0, .2, 1), visibility 0s linear 0s;
+}
+
+/* [ВІКНО] Стан "закрито" (швидше зникає) */
+.cta-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    padding: 44px 32px 30px;
+    text-align: center;
+    background: var(--bs-secondary);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 28px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(.96);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    transition: transform .3s ease-in, opacity .25s ease-in;
+}
+
+/* [ВІКНО] Стан "відкрито" (м'яке виїжджання з невеликою затримкою) */
+.cta-modal.show .cta-modal__dialog {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: transform .5s cubic-bezier(.16, 1, .3, 1) .05s, opacity .35s ease-out .05s;
+}
+
+/* Для тих, у кого в системі вимкнено анімації */
+@media (prefers-reduced-motion: reduce) {
+    .cta-modal,
+    .cta-modal.show,
+    .cta-modal__dialog,
+    .cta-modal.show .cta-modal__dialog {
+        transition-duration: .01s;
+        transition-delay: 0s;
+    }
+}
+
+/* [ХРЕСТИК] Закрити — 44×44 під палець */
+.cta-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, .6);
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.cta-modal__close:hover,
+.cta-modal__close:focus-visible {
+    color: var(--bs-primary);
+    background: rgba(255, 255, 255, .06);
+    outline: none;
+}
+
+/* [ЛОГО У ВІКНІ] */
+.cta-modal__logo {
+    margin: 0 0 14px;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.cta-modal__sub {
+    margin: 0 0 26px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .7);
+}
+
+.cta-form {
+    text-align: left;
+}
+
+.cta-form .calc-field {
+    margin-bottom: 18px;
+}
+
+/* ---------- [PHONE ≤ 767.98px] ---------- */
+@media (max-width: 767.98px) {
+    .cta-modal {
+        padding: 14px;
+    }
+
+    .cta-modal__dialog {
+        padding: 40px 20px 24px;
+        border-radius: 24px;
+    }
+
+    .cta-modal__logo {
+        font-size: 24px;
+    }
+}
+/* [БЕЗ СТРИБКА UA/EN У БУРГЕР-МЕНЮ] Під час виїжджання шторки не показуємо смугу прокрутки,
+   тому ширина шторки не змінюється і кнопки мов не "їздять" вправо */
+@media (max-width: 991.98px) {
+    .about-page .navbar .navbar-collapse {
+        scrollbar-width: none;          /* Firefox */
+        -ms-overflow-style: none;
+    }
+
+    .about-page .navbar .navbar-collapse::-webkit-scrollbar {
+        display: none;                  /* Chrome, Safari, Android */
+    }
+
+    
+.navbar .navbar-collapse {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.navbar .navbar-collapse::-webkit-scrollbar {
+    display: none;
+}
+
+
+    /* Кнопки мов: анімуємо тільки колір, а не розміри чи позицію */
+    .about-page .navbar .mobile-lang {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .about-page .navbar .mobile-lang .lang-pill {
+        transition: background-color .25s, color .25s, border-color .25s;
+    }
+}
+
+
+
+/* =====================================================================
+14. СТОРІНКА «ПРО НАС» (about.html)
+   ---------------------------------------------------------------------
+   ТУТ ПИШІТЬ СТИЛІ ДЛЯ СТОРІНКИ "ПРО НАС".
+   Усі правила починайте з .about-page — тоді вони не зачеплять головну.
+   (<body class="about-page"> уже стоїть в about.html)
+
+   Які частини сторінки "Про нас" стилізуються в інших розділах цього файлу:
+   - Шапка-заголовок "About" з хлібними крихтами → розділ 6 (.page-header)
+   - Заголовки секцій (.title)                      → розділ 7
+   - Картки з фото (.team-item)                     → розділ 10
+   - Меню/хедер                                     → розділ 5 (спільний з головною)
+   - Футер/контакти                                 → розділ 12 (спільний з головною)
+   - Модальне вікно заявки                          → розділ 13 (спільне з головною)
+   ===================================================================== */
+
+/* [БЕЗ ЗСУВУ НА МОБІЛКАХ] Сторінка "Про нас" не може бути ширшою за екран.
+   Обрізаємо лишок на рівні <html> (саме його міряють мобільні браузери) і на body. */
+html:has(body.about-page) {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.about-page {
+    overflow-x: hidden;
+    max-width: 100%;
+    position: relative;
+}
+
+/* Усі великі блоки сторінки не виходять за свою ширину */
+.about-page .container-fluid,
+.about-page .page-header {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* [ПЕРВИННА ПРИЧИНА] Ряд "row g-5" має бічні відступи 3rem, ширші за відступи контейнера.
+   На планшетах і телефонах робимо їх стандартними, вертикальний проміжок лишаємо 3rem. */
+@media (max-width: 991.98px) {
+    .about-page .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+        --bs-gutter-y: 3rem;
+    }
+}
+
+/* Меню на телефоні не ширше екрана */
+@media (max-width: 991.98px) {
+    .about-page .navbar {
+        max-width: 100%;
+        left: 0;
+        right: 0;
+    }
+}
+
+/* [БЕЗ СТРИБКА UA/EN У БУРГЕР-МЕНЮ] Під час виїжджання шторки не показуємо смугу прокрутки,
+   тому ширина шторки не змінюється і кнопки мов не "їздять" вправо */
+@media (max-width: 991.98px) {
+    .about-page .navbar .navbar-collapse {
+        scrollbar-width: none;          /* Firefox */
+        -ms-overflow-style: none;
+    }
+
+    .about-page .navbar .navbar-collapse::-webkit-scrollbar {
+        display: none;                  /* Chrome, Safari, Android */
+    }
+
+    .about-page .navbar .navbar-collapse.collapsing {
+        overflow: hidden;               /* на час анімації прокрутка вимкнена */
+    }
+
+    /* Кнопки мов: анімуємо тільки колір, а не розміри чи позицію */
+    .about-page .navbar .mobile-lang {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .about-page .navbar .mobile-lang .lang-pill {
+        transition: background-color .25s, color .25s, border-color .25s;
+    }
+}
+
+/* ===== ПРО НАС: верхня картинка з заголовком "ABOUT" ===== */
+.about-page .page-header {
+    padding-top: 10px;                   /* під хедер: не менше ~80px, інакше заголовок сховається під меню */
+    padding-bottom: 0 !important;
+    background-position: center center;
+}
+
+/* Внутрішній контейнер із класом py-5: саме він давав зайву висоту */
+.about-page .page-header .container {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Заголовок "ABOUT" і хлібні крихти */
+.about-page .page-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px !important;
+}
+
+/* Телефон */
+@media (max-width: 767.98px) {
+    .about-page .page-header {
+        padding-top: 80px;
+    }
+}
+/* ===== ПРО НАС: велика картинка під хедером (img2/poster.png) ===== */
+.about-page .about-hero {
+    display: block;
+    width: 100%;
+    height: 590px;            /* ← міняйте це число: менше = нижча картинка */
+    object-fit: cover;        /* картинка не розтягується, а обрізається по краях */
+    object-position: center;  /* яка частина видна: center / top / bottom */
+}
+
+/* Планшет і телефон */
+@media (max-width: 991.98px) {
+    .about-page .about-hero {
+        height: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .about-page .about-hero {
+        height: 400px;
     }
 }
