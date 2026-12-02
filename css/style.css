@@ -5,13 +5,13 @@
 1. КОЛЬОРИ (змінні)
 2. БАЗА (body, утиліти)
 3. КНОПКА "НАГОРУ" + СПІНЕР
-4. КНОПКИ (CTA) + жовта кнопка "Подарунок"
+4. КНОПКИ (CTA) + жовта кнопка "В подарунок"
 5. ШАПКА / НАВІГАЦІЯ      [DESKTOP] + [MOBILE]   (без дропдаунів)
 6. HERO-КАРУСЕЛЬ          [DESKTOP] + [MOBILE]
 7. ЗАГОЛОВКИ СЕКЦІЙ (.title)  [DESKTOP] + [PHONE]
 8. ПОСЛУГИ (.service-item)    [DESKTOP] + [PHONE]
 9. КАЛЬКУЛЯТОР ВАРТОСТІ (#calculator)  [DESKTOP] + [PHONE]
-10. ПРОЄКТИ (.team-item)
+10. ПРОЄКТИ (.team-item) + ховер карток [DESKTOP]
 11. ВІДГУКИ (.testimonial)     [DESKTOP] + [PHONE]
 12. ФУТЕР / КОНТАКТИ           [DESKTOP] + [MOBILE] + [PHONE]
 13. МОДАЛЬНЕ ВІКНО ЗАЯВКИ (call to action)  [ALL] + [PHONE]
@@ -34,7 +34,7 @@
     --bs-dark-rgb: 20, 22, 25;
     --bs-secondary: #1c1f24;      /* Фон секцій та карток */
     --bs-secondary-rgb: 28, 31, 36;
-    --lb-gift: #ffc933;           /* Жовтий колір кнопки "Подарунок" */
+    --lb-gift: #ffc933;           /* Жовтий колір кнопки "В подарунок" */
     --lb-gift-hover: #ffd75e;
 }
 
@@ -190,7 +190,7 @@ body {
     color: #0e1114 !important;
 }
 
-/* [ЖОВТА КНОПКА "ПОДАРУНОК"] у блоці "Дизайн-проєкт" — заливка жовтим, форма та стрілка ті самі */
+/* [ЖОВТА КНОПКА "В ПОДАРУНОК"] у блоці "Дизайн-проєкт" та на сторінці "Про нас" */
 .btn.btn-gift {
     background-color: var(--lb-gift) !important;
     border-color: var(--lb-gift) !important;
@@ -208,6 +208,18 @@ body {
 
 .btn.btn-gift:active {
     transform: translateY(1px);
+}
+
+.btn.btn-gift:disabled {
+    opacity: .65;
+    cursor: progress;
+}
+
+/* [РОЗМІР] Жовта кнопка в блоці послуг — така сама ширина, як у "Замовити розрахунок".
+   Хочете ширше/вужче — міняйте 320px */
+.service-item .btn.btn-gift {
+    min-width: min(320px, 100%);
+    text-align: center;
 }
 
 
@@ -785,10 +797,23 @@ body {
     background-position: right 22px center;
 }
 
+/* =====================================================
+   [КАЛЬКУЛЯТОР] ТЕКСТ SELECT — ВСЕГДА БЕЛЫЙ
+   ===================================================== */
+
 .calc-select:hover {
     background-color: rgba(255, 255, 255, 0.08);
     border-color: var(--bs-primary);
-    color: #7ee8db;
+    color: #ffffff !important;
+}
+
+.calc-select:focus,
+.calc-select:focus-visible,
+.calc-select:active {
+    background-color: var(--bs-secondary);
+    border-color: var(--bs-primary);
+    color: #ffffff !important;
+    box-shadow: none;
 }
 
 .calc-select:focus,
@@ -959,7 +984,35 @@ body {
     opacity: 1;
     transition-delay: .2s;
 }
+.team-item .team-body::before,
+.team-item .team-body::after,
+.team-item .team-after {
+    display: none !important;
+    content: none !important;
+}
 
+/* [HOVER КАРТОК — ТІЛЬКИ ДЕСКТОП З МИШЕЮ]
+   Картка трохи зменшується, а фото легко темніє.
+   Мишу прибрали — плавно повертається в початковий стан.
+   На телефонах ховеру немає. Для сили ефекту міняйте scale(.97) і brightness(.65) */
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+    .team-item {
+        transition: transform .45s cubic-bezier(.22, .61, .36, 1);
+        will-change: transform;
+    }
+
+    .team-item .team-body img {
+        transition: filter .45s ease;
+    }
+
+    .team-item:hover {
+        transform: scale(.97);
+    }
+
+    .team-item:hover .team-body img {
+        filter: brightness(.65);
+    }
+}
 
 /* =====================================================================
 11. ВІДГУКИ (.testimonial)
@@ -1067,6 +1120,7 @@ body {
             ряд 2: сіра плашка з контактами | карта (однакова форма й висота);
             ряд 3: кнопка + копірайт
    Mobile:  заголовок → карта → контакти → соцмережі/лого → кнопка/копірайт
+            (кнопка на всю ширину, як карта та плашка)
    ===================================================================== */
 
 /* ---------- [DESKTOP + ЗАГАЛЬНЕ] ---------- */
@@ -1248,6 +1302,14 @@ body {
 
     .footer-bottom {
         margin-top: 0;
+    }
+
+    /* [КНОПКА "ЗВ'ЯЗАТИСЬ З НАМИ"] на всю ширину — як карта й плашка з адресою */
+    .footer-bottom .btn {
+        display: block;
+        width: 100%;
+        padding: 14px 24px !important;
+        font-size: 16px;
     }
 }
 
@@ -1466,9 +1528,9 @@ body {
    (<body class="about-page"> уже стоїть в about.html)
 
    Які частини сторінки "Про нас" стилізуються в інших розділах цього файлу:
-   - Шапка-заголовок "About" з хлібними крихтами → розділ 6 (.page-header)
+   - Хвиляста секція "Про нас" (.service-item)      → розділ 8 (спільна з головною)
    - Заголовки секцій (.title)                      → розділ 7
-   - Картки з фото (.team-item)                     → розділ 10
+   - Картки з фото (.team-item) і їх ховер          → розділ 10 (спільні з головною)
    - Меню/хедер                                     → розділ 5 (спільний з головною)
    - Футер/контакти                                 → розділ 12 (спільний з головною)
    - Модальне вікно заявки                          → розділ 13 (спільне з головною)
@@ -1584,4 +1646,229 @@ html:has(body.about-page) {
     .about-page .about-hero {
         height: 400px;
     }
+}
+
+/* ===== ПРО НАС: блок "Про нас" у стилі "Ремонт під ключ" (хвиляста секція + коло) ===== */
+
+/* Довгий текст не вилазить за межі, переноситься акуратно */
+.about-page .about-intro .service-text {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    min-width: 0;
+}
+
+.about-page .about-intro .service-text p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
+}
+
+/* Десктоп: відступи, щоб текст не впирався в край хвилі */
+@media (min-width: 768px) {
+    .about-page .about-intro .service-text {
+        padding: 2.5rem 3rem 2.5rem 0 !important;
+    }
+}
+
+/* Заголовок "Основні принципи роботи" */
+.about-page .about-intro .service-text h3 {
+    margin: 1.6rem 0 .6rem;
+    font-size: 1.25rem;
+    letter-spacing: .5px;
+}
+
+/* Список принципів */
+.about-principles {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+}
+
+.about-principles li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.about-principles li:last-child {
+    border-bottom: 0;
+}
+
+.about-principles li > i {
+    flex-shrink: 0;
+    margin-top: 5px;
+    color: var(--bs-primary);
+}
+
+.about-principles li > span {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.about-principles strong {
+    color: var(--bs-white);
+}
+
+/* Телефон: довгий текст ліворуч (читабельно), заголовок по центру, кнопка на всю ширину */
+@media (max-width: 767.98px) {
+    .about-page .about-intro .service-text {
+        text-align: left !important;
+        padding: 0 22px 36px !important;
+    }
+
+    .about-page .about-intro .service-text h3 {
+        text-align: center;
+    }
+
+    .about-page .about-intro .service-text .btn {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* ===== ПРО НАС: акційний блок — поле телефону + жовта кнопка "Відправити" ===== */
+.about-page .promo-input {
+    padding-right: 150px !important;   /* місце під кнопку, текст не заходить під неї */
+    color: var(--bs-white) !important;
+}
+
+.about-page .promo-input::placeholder {
+    color: rgba(255, 255, 255, .4);
+}
+
+.about-page .promo-input:focus {
+    box-shadow: 0 0 0 .2rem rgba(43, 179, 163, .25);
+}
+
+/* Помилка: червоне кільце навколо поля */
+.about-page .promo-input.is-invalid {
+    box-shadow: 0 0 0 .2rem rgba(229, 103, 95, .45) !important;
+    background-image: none !important;
+}
+/* =====================================================
+   [ABOUT US] ПОЛЕ ТЕЛЕФОНУ — ПРИБИРАЄМО БІЛИЙ ЕФЕКТ
+   Можна змінювати стиль тільки цього поля
+   HTML: #promo-phone
+   ===================================================== */
+
+/* Звичайний стан і фокус */
+#promo-phone,
+#promo-phone:focus,
+#promo-phone:focus-visible,
+#promo-phone:active {
+    background-color: var(--bs-dark) !important;
+    color: var(--bs-white) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Автозаповнення номера браузером Chrome */
+#promo-phone:-webkit-autofill,
+#promo-phone:-webkit-autofill:hover,
+#promo-phone:-webkit-autofill:focus,
+#promo-phone:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--bs-white) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--bs-dark) inset !important;
+    box-shadow: 0 0 0 1000px var(--bs-dark) inset !important;
+    background-color: var(--bs-dark) !important;
+    transition: background-color 9999s ease-out 0s;
+}
+
+/* Сучасні браузери */
+#promo-phone:autofill {
+    background-color: var(--bs-dark) !important;
+    color: var(--bs-white) !important;
+}
+
+/* ===== ПРО НАС: піднімаємо блок "Про нас" ближче до картинки зверху ===== */
+/* ← міняйте ці числа: менше = блок ближче до картинки (0 = впритул) */
+.about-page .container-fluid:has(.about-intro) {
+    padding-top: 0 !important;       /* зовнішній відступ секції */
+}
+
+.about-page .container:has(.about-intro) {
+    padding-top: 1.5rem !important;  /* внутрішній відступ (24px) */
+}
+
+/* Телефон */
+@media (max-width: 767.98px) {
+    .about-page .container:has(.about-intro) {
+        padding-top: 1rem !important;
+    }
+}
+/* =====================================================================
+   [КАЛЬКУЛЯТОР · ДЕСКТОП] Власний випадний список замість системного синього
+   Кольори міняйте тут
+   ===================================================================== */
+.lb-select {
+    position: relative;
+}
+
+/* Справжній select лишається у формі, але не видимий */
+.lb-select__native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Кнопка-поле (форму й hover бере з .calc-input / .calc-select) */
+.lb-select__btn {
+    text-align: left;
+    font-family: inherit;
+    color: #ffffff !important;
+    cursor: pointer;
+}
+
+/* Список */
+.lb-select__list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: var(--bs-secondary);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+
+.lb-select.is-open .lb-select__list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear 0s;
+}
+
+/* Пункти */
+.lb-select__list li {
+    padding: 13px 18px;
+    border-radius: 16px;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+
+/* [HOVER / НАВЕДЕННЯ] замість синього */
+.lb-select__list li.is-active {
+    background: rgba(43, 179, 163, .18);
+    color: #ffffff;
+}
+
+/* [ВИБРАНИЙ ПУНКТ] */
+.lb-select__list li.is-selected {
+    color: var(--bs-primary);
+    font-weight: 600;
 }
