@@ -1472,23 +1472,31 @@
             // turnkey = 1-ша картка, design = 2-га, build = 3-тя, commercial = 4-та
             const GALLERIES = {
                 turnkey: [
-                    "img6/60.jpg", "img6/53.jpg", "img6/55.png", "img6/51.jpg", "img6/67.jpg",
-                    "img6/52.png", "img6/54.png", "img6/58.jpg", "img6/66.jpg", "img6/68.jpg"
+                    "imgnew1/60.jpg", "imgnew1/53.jpg", "imgnew1/55.png", "imgnew1/51.jpg", "imgnew1/67.jpg",
+                    "imgnew1/52.png", "imgnew1/54.png", "imgnew1/58.jpg", "imgnew1/66.jpg", "imgnew1/68.jpg"
                 ],
                 design: [
-                    "img5/1.jpg", "img5/4.jpg", "img5/7.jpg", "img5/10.jpg", "img5/12.jpg",
-                    "img5/2.jpg", "img5/5.jpg", "img5/8.jpg", "img5/11.jpg", "img5/13.jpg",
-                    "img5/3.jpg", "img5/6.jpg", "img5/9.jpg"
+                    "imgnew2/1.jpg", "imgnew2/4.jpg", "imgnew2/7.jpg", "imgnew2/10.jpg", "imgnew2/12.jpg",
+                    "imgnew2/2.jpg", "imgnew2/5.jpg", "imgnew2/8.jpg", "imgnew2/11.jpg", "imgnew2/13.jpg",
+                    "imgnew2/3.jpg", "imgnew2/6.jpg", "imgnew2/9.jpg"
                 ],
                 build: [
-                    "img6/1.jpg", "img6/4.jpg", "img6/7.jpg", "img6/9.jpg", "img6/11.jpg",
-                    "img6/2.jpg", "img6/5.jpg", "img6/8.jpg", "img6/10.jpg", "img6/12.jpg",
-                    "img6/3.jpg", "img6/6.jpg"
+                    "imgnew3/1.jpg", "imgnew3/4.jpg", "imgnew3/7.jpg", "imgnew3/9.jpg", "imgnew3/11.jpg",
+                    "imgnew3/2.jpg", "imgnew3/5.jpg", "imgnew3/8.jpg", "imgnew3/10.jpg", "imgnew3/12.jpg",
+                    "imgnew3/3.jpg", "imgnew3/6.jpg"
                 ],
                 commercial: [
-                    "img6/70.png", "img6/71.png", "img6/72.png", "img6/73.png", "img6/74.png", "img6/75.png"
+                    "imgnew3/70.png", "imgnew3/71.png", "imgnew3/72.png", "imgnew3/73.png", "imgnew3/74.png", "imgnew3/75.png"
                 ]
             };
+            function preloadNeighbors(index) {
+  if (!currentPhotos.length) return;
+  const nextIdx = (index + 1) % currentPhotos.length;
+  const prevIdx = (index - 1 + currentPhotos.length) % currentPhotos.length;
+
+  new Image().src = currentPhotos[nextIdx];
+  new Image().src = currentPhotos[prevIdx];
+}
             // ==================================================
 
             const root = document.documentElement;
