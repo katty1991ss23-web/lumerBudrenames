@@ -16,6 +16,7 @@
 12. ФУТЕР / КОНТАКТИ           [DESKTOP] + [MOBILE] + [PHONE]
 13. МОДАЛЬНЕ ВІКНО ЗАЯВКИ (call to action)  [ALL] + [PHONE]
 14. СТОРІНКА «ПРО НАС» (about.html)   ← тут ваші правки й новий контент
+15. ГАЛЕРЕЯ «РЕАЛІЗОВАНІ ПРОЄКТИ» (карусель фото)  [DESKTOP] + [PHONE]
 
    БРЕЙКПОІНТИ
    DESKTOP  ≥ 992px
@@ -1871,4 +1872,328 @@ html:has(body.about-page) {
 .lb-select__list li.is-selected {
     color: var(--bs-primary);
     font-weight: 600;
+}
+
+
+/* =====================================================================
+15. ГАЛЕРЕЯ «РЕАЛІЗОВАНІ ПРОЄКТИ» (карусель фото з 4 карток)
+   ---------------------------------------------------------------------
+   Десктоп: ВЕРТИКАЛЬНІ фото (пропорція 4:5), велике по центру,
+            сусідні — менші й тьмяніші; стрілки знизу, поруч одна з одною;
+            фон повністю темний.
+   Телефон: одне фото на екрані, статичні стрілки, свайп (без змін).
+   Розміри десктопу міняйте в блоці "ДЕСКТОП" внизу цього розділу:
+   --h (висота фото), --w (ширина), --step (зсув сусідніх фото)
+   ===================================================================== */
+
+/* Картки "Реалізовані проєкти" клікабельні */
+.team-item[data-gallery] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.team-item[data-gallery]:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 4px;
+}
+
+/* Поки галерея відкрита — сторінка не скролиться (зсуву немає: scrollbar-gutter: stable) */
+html.gal-open {
+    overflow: hidden;
+}
+
+/* [ЗАТЕМНЕННЯ + КОНТЕЙНЕР] */
+.gal {
+    --w: min(62vw, 960px);                       /* ширина великого фото */
+    --h: min(68vh, calc(var(--w) * .66));        /* висота фото */
+    --step: calc(var(--w) * .86);                /* зсув сусідніх фото від центру */
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 9, 11, .92);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+    transition: opacity .4s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .4s;
+}
+
+.gal.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .4s cubic-bezier(.4, 0, .2, 1), visibility 0s linear 0s;
+}
+
+/* [СЦЕНА] Тут стоять усі фото */
+.gal__stage {
+    position: relative;
+    width: 100%;
+    height: var(--h);
+}
+
+/* [ФОТО] Позиція й розмір залежать від --o (відстань від поточного) і --s (масштаб) */
+.gal__slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--w);
+    height: 100%;
+    margin-left: calc(var(--w) / -2);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--bs-secondary);
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+    opacity: 0;
+    transform: translate3d(calc(var(--o, 0) * var(--step)), 0, 0) scale(var(--s, 1));
+    transition: transform .55s cubic-bezier(.22, .61, .36, 1), opacity .45s ease;
+    will-change: transform, opacity;
+    cursor: pointer;
+}
+
+.gal__slide.is-active {
+    cursor: default;
+}
+
+.gal__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* Перша розкладка — без анімації */
+.gal__stage.gal-no-anim .gal__slide {
+    transition: none;
+}
+
+/* [КРУЖЕЧКИ] Скільки фото всього; активне — бірюзове й трохи більше */
+.gal__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 90vw;
+    margin-top: 24px;
+    padding: 0 20px;
+}
+
+.gal__dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+    cursor: pointer;
+    transition: background-color .25s, transform .25s;
+}
+
+/* Збільшена зона натискання під палець */
+.gal__dot::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: -6px;
+    bottom: -9px;
+    left: -6px;
+}
+
+.gal__dot.is-active {
+    background: var(--bs-primary);
+    transform: scale(1.35);
+}
+
+@media (hover: hover) {
+    .gal__dot:hover {
+        background: rgba(255, 255, 255, .6);
+    }
+
+    .gal__dot.is-active:hover {
+        background: var(--bs-primary);
+    }
+}
+
+/* [СТРІЛКИ] Така сама іконка, як у hero-каруселі */
+.gal__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .5;
+    cursor: pointer;
+    transition: opacity .15s;
+}
+
+.gal__arrow:hover,
+.gal__arrow:focus-visible {
+    opacity: .95;
+    outline: none;
+}
+
+.gal__arrow--prev { left: 18px; }
+.gal__arrow--next { right: 18px; }
+
+.gal__arrow .carousel-control-prev-icon,
+.gal__arrow .carousel-control-next-icon {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* [ХРЕСТИК] Вихід з галереї */
+.gal__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    color: rgba(255, 255, 255, .8);
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.gal__close:hover,
+.gal__close:focus-visible {
+    color: var(--bs-primary);
+    background: rgba(255, 255, 255, .14);
+    outline: none;
+}
+
+/* Для тих, у кого в системі вимкнено анімації */
+@media (prefers-reduced-motion: reduce) {
+    .gal,
+    .gal.show,
+    .gal__slide {
+        transition-duration: .01s;
+    }
+}
+
+/* ---------- [PHONE ≤ 767.98px] Одне фото, статичні стрілки, свайп ---------- */
+@media (max-width: 767.98px) {
+    .gal {
+        --w: 92vw;
+        --h: min(62vh, calc(var(--w) * 1.2));
+        --step: calc(var(--w) * 1.05);
+    }
+
+    .gal__slide {
+        border-radius: 18px;
+    }
+
+    .gal__dots {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .gal__dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    /* Стрілки лежать на краях фото, з легкою темною підкладкою для видимості */
+    .gal__arrow {
+        width: 42px;
+        height: 42px;
+        margin-top: -21px;
+        border-radius: 50%;
+        background: rgba(8, 9, 11, .55);
+        opacity: .9;
+    }
+
+    .gal__arrow--prev { left: 10px; }
+    .gal__arrow--next { right: 10px; }
+
+    .gal__arrow .carousel-control-prev-icon,
+    .gal__arrow .carousel-control-next-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    .gal__close {
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ---------- [ДЕСКТОП ≥ 768px] Вертикальні фото + стрілки знизу ---------- */
+@media (min-width: 768px) {
+    .gal {
+        /* [ВЕРТИКАЛЬНЕ ФОТО] пропорція 4:5. Більше/менше фото — міняйте 72vh і 780px */
+        --h: min(72vh, 780px, 70vw);
+        --w: calc(var(--h) * .8);
+        --step: calc(var(--w) * .9);          /* відстань сусідніх фото від центру */
+
+        background: #08090b;                  /* [ФОН] повністю темний, нічого не просвічує */
+        padding-bottom: 84px;                 /* місце знизу під стрілки */
+        box-sizing: border-box;
+    }
+
+    .gal__dots {
+        margin-top: 22px;
+    }
+
+    /* [СТРІЛКИ] Знизу по центру, поруч одна з одною. Відстань між ними 16px:
+       хочете ближче/далі — міняйте 60px і 8px */
+    .gal__arrow {
+        top: auto;
+        bottom: 22px;
+        margin-top: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        opacity: .85;
+        transition: opacity .15s, background-color .25s;
+    }
+
+    .gal__arrow--prev {
+        left: calc(50% - 60px);
+        right: auto;
+    }
+
+    .gal__arrow--next {
+        left: calc(50% + 8px);
+        right: auto;
+    }
+
+    .gal__arrow:hover,
+    .gal__arrow:focus-visible {
+        opacity: 1;
+        background: rgba(43, 179, 163, .22);
+    }
+
+    .gal__arrow .carousel-control-prev-icon,
+    .gal__arrow .carousel-control-next-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
 }
