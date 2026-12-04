@@ -281,10 +281,52 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="team-item">
                         <div class="team-body">
+                            <img class="img-fluid" src="imgnew3/34.jpg" alt="">
+                        </div>
+                        <a class="team-name" href="#">
+                            <h5 class="text-uppercase mb-0" data-i18n="w7">Ремонт 2км Квартири</h5>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="team-item">
+                        <div class="team-body">
+                            <img class="img-fluid" src="rus/4.jpg" alt="">
+                        </div>
+                        <a class="team-name" href="#">
+                            <h5 class="text-uppercase mb-0" data-i18n="w8">ЖК «Русанівська Гавань»</h5>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ===== 4 нові картки-заглушки (фото й підписи замініть пізніше) ===== -->
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="team-item">
+                        <div class="team-body">
+                            <img class="img-fluid" src="img3/4.jpg" alt="">
+                        </div>
+                        <a class="team-name" href="#">
+                            <h5 class="text-uppercase mb-0" data-i18n="w9">Об'єкт</h5>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="team-item">
+                        <div class="team-body">
                             <img class="img-fluid" src="img3/5.png" alt="">
                         </div>
                         <a class="team-name" href="#">
-                            <h5 class="text-uppercase mb-0" data-i18n="w7">Кав'ярня під ключ</h5>
+                            <h5 class="text-uppercase mb-0" data-i18n="w10">Об'єкт</h5>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="team-item">
+                        <div class="team-body">
+                            <img class="img-fluid" src="img3/7.jpg" alt="">
+                        </div>
+                        <a class="team-name" href="#">
+                            <h5 class="text-uppercase mb-0" data-i18n="w11">Об'єкт</h5>
                         </a>
                     </div>
                 </div>
@@ -294,7 +336,7 @@
                             <img class="img-fluid" src="img3/6.jpg" alt="">
                         </div>
                         <a class="team-name" href="#">
-                            <h5 class="text-uppercase mb-0" data-i18n="w8">ЖК «Русанівська Гавань»</h5>
+                            <h5 class="text-uppercase mb-0" data-i18n="w12">Об'єкт</h5>
                         </a>
                     </div>
                 </div>
@@ -514,8 +556,12 @@
                 w4: "Ремонт квартири",
                 w5: "Будинок, с. Витачів",
                 w6: "Дизайн-проєкт",
-                w7: "Кав'ярня під ключ",
+                w7: "Комерційні Об'єкти ",
                 w8: "ЖК «Русанівська Гавань»",
+                w9: "Ремонт 1км Квартири",
+                w10: "ЖК Варшавський кав'ярня",
+                w11: "Дизайн-Проєкт Будинку",
+                w12: "Запущені Об'єкти",
                 calc_sending: "Надсилаємо...",
                 calc_ok: "Дякуємо! Заявку отримано, ми зв'яжемося з вами найближчим часом.",
                 calc_err: "Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.",
@@ -557,14 +603,18 @@
                 promo_invalid: "Please enter a valid phone number, for example +380 50 123 45 67.",
                 works_kicker: "Portfolio",
                 works_title: "Our Works",
-                w1: "Parkove Misto Residential Complex",
+                w1: "Parkove Misto",
                 w2: "Country House, 300 m²",
-                w3: "Krystalevi Dzherela Residential Complex",
+                w3: "Krystalevi Dzherela",
                 w4: "Apartment Renovation",
                 w5: "House, Vytachiv Village",
                 w6: "Design Project",
-                w7: "Turnkey Coffee Shop",
-                w8: "Rusanivska Havan Residential Complex",
+                w7: "COMMERCIAL PROPERTIES",
+                w8: "Rusanivska Havan",
+                w9: "APARTMENT RENOVATION",
+                w10: "VARSHAVSKYI COFFEE SHOP",
+                w11: "HOUSE INTERIOR DESIGN",
+                w12: "LAUNCHED PROJECTS",
                 calc_sending: "Sending...",
                 calc_ok: "Thank you! Your request has been received, we will contact you shortly.",
                 calc_err: "Could not send. Please try again or call us.",
@@ -884,6 +934,366 @@
                     btn.disabled = false;
                     btnText.textContent = t("modal_btn");
                 });
+            });
+        })();
+    </script>
+
+     <!-- Галерея "Наші роботи": карусель фото для 12 карток (така сама, як на головній) -->
+    <script>
+        (function () {
+            // ====== ФОТО ДЛЯ ГАЛЕРЕЙ — МІНЯЙТЕ ШЛЯХИ ТУТ ======
+            // Зараз це заглушки з наявних фото. Кожна з 12 карток (за порядком на сторінці)
+            // має свій список. Кількість фото в списку може бути будь-якою.
+            // Щоб задати свої: замініть відповідний рядок на ["img/a.jpg", "img/b.jpg", ...]
+            const GALLERIES = [
+    // 0: ЖК ПАРКОВЕ МІСТО
+    [
+        "imgnew1/60.jpg",
+        "imgnew1/53.jpg",
+        "imgnew1/55.png",
+        "imgnew1/51.jpg",
+    ],
+    // 1: ЗАМІСЬКИЙ БУДИНОК 300 М²
+    [
+        "imgnew2/1.jpg",
+        "imgnew2/4.jpg",
+        "imgnew2/7.jpg",
+        "imgnew2/10.jpg",
+    ],
+    // 2: ЖК «КРИШТАЛЕВІ ДЖЕРЕЛА»
+    [
+        "imgnew1/67.jpg",
+        "imgnew1/52.png",
+        "imgnew1/54.png",
+        "imgnew1/58.jpg",
+    ],
+    // 3: РЕМОНТ КВАРТИРИ
+    [
+        "imgnew1/66.jpg",
+        "imgnew1/68.jpg",
+        "imgnew2/12.jpg",
+        "imgnew2/2.jpg",
+    ],
+    // 4: БУДИНОК С. ВИТАЧІВ
+    [
+        "imgnew2/5.jpg",
+        "imgnew2/8.jpg",
+        "imgnew2/11.jpg",
+        "imgnew2/13.jpg",
+    ],
+    // 5: ДИЗАЙН-ПРОЄКТ
+    [
+        "imgnew3/1.jpg",
+        "imgnew3/4.jpg",
+        "imgnew3/7.jpg",
+        "imgnew3/9.jpg",
+    ],
+    // 6: КОМЕРЦІЙНІ ОБ'ЄКТИ
+    [
+        "imgnew3/30.jpg",
+        "imgnew3/31.jpg",
+        "imgnew3/32.jpg",
+        "imgnew3/33.jpg",
+        "imgnew3/34.jpg",
+        "imgnew3/35.jpg",
+        "imgnew3/36.jpg",
+        "imgnew3/37.jpg",
+         "imgnew3/38.jpg",
+        "imgnew3/39.jpg",
+    ],
+    // 7: ЖК «РУСАНІВСЬКА ГАВАНЬ»
+    [
+        "imgnew3/10.jpg",
+        "imgnew3/12.jpg",
+        "imgnew1/60.jpg",
+        "imgnew1/53.jpg",
+    ],
+    // 8: РЕМОНТ НОВІ КВАРТИРИ
+    [
+        "imgnew1/55.png",
+        "imgnew1/51.jpg",
+        "imgnew1/67.jpg",
+        "imgnew1/52.png",
+    ],
+    // 9: ЖК ВАРШАВСЬКИЙ КАМПУС
+    [
+        "imgnew3/70.png",
+        "imgnew3/71.png",
+        "imgnew3/72.png",
+        "imgnew3/73.png",
+        "imgnew3/74.png",
+        "imgnew3/75.png",
+    ],
+    // 10: ДИЗАЙН-ПРОЄКТ БУДИНКУ
+    [
+        "imgnew2/2.jpg",
+        "imgnew2/5.jpg",
+        "imgnew2/8.jpg",
+        "imgnew2/11.jpg",
+    ],
+    // 11: ЗАПУЩЕНІ ОБ'ЄКТИ
+    [
+        "imgnew3/1.jpg",
+        "imgnew3/4.jpg",
+        "imgnew3/7.jpg",
+        "imgnew3/12.jpg",
+    ],
+];
+
+       
+            // ==================================================
+
+            const cards = document.querySelectorAll(".team-item");
+            if (!cards.length) return;
+
+            // --- переклади підписів ---
+            if (typeof translations !== "undefined") {
+                Object.assign(translations.uk, {
+                    gal_close: "Закрити", gal_prev: "Попереднє фото", gal_next: "Наступне фото"
+                });
+                Object.assign(translations.en, {
+                    gal_close: "Close", gal_prev: "Previous photo", gal_next: "Next photo"
+                });
+            }
+
+            // --- розмітка галереї (така сама, як в index.html) ---
+            const galEl = document.createElement("div");
+            galEl.id = "gal";
+            galEl.className = "gal";
+            galEl.setAttribute("role", "dialog");
+            galEl.setAttribute("aria-modal", "true");
+            galEl.setAttribute("aria-hidden", "true");
+            galEl.innerHTML =
+                '<button type="button" class="gal__close" id="gal-close" aria-label="Закрити"><i class="fa fa-xmark"></i></button>' +
+                '<button type="button" class="gal__arrow gal__arrow--prev" id="gal-prev" aria-label="Попереднє фото"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>' +
+                '<div class="gal__stage" id="gal-stage"></div>' +
+                '<div class="gal__dots" id="gal-dots"></div>' +
+                '<button type="button" class="gal__arrow gal__arrow--next" id="gal-next" aria-label="Наступне фото"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>';
+            document.body.appendChild(galEl);
+
+            // --- робимо картки клікабельними ---
+            cards.forEach(function (card, i) {
+                card.setAttribute("data-gallery", String(i));
+                card.setAttribute("role", "button");
+                card.setAttribute("tabindex", "0");
+            });
+
+            const root = document.documentElement;
+            const gal = galEl;
+            const stage = document.getElementById("gal-stage");
+            const dotsEl = document.getElementById("gal-dots");
+            const btnClose = document.getElementById("gal-close");
+            const btnPrev = document.getElementById("gal-prev");
+            const btnNext = document.getElementById("gal-next");
+
+            const PHONE = window.matchMedia("(max-width: 767.98px)");
+
+            let slides = [];
+            let dots = [];
+            let list = [];
+            let cur = 0;
+            let total = 0;
+            let lastFocus = null;
+            let hideTimer = null;
+
+            function t(key) {
+                const lang = document.documentElement.lang === "en" ? "en" : "uk";
+                return (translations[lang] && translations[lang][key]) || translations.uk[key] || "";
+            }
+
+            // Найкоротша відстань від поточного фото (карусель зациклена)
+            function offset(i) {
+                let o = i - cur;
+                const h = total / 2;
+                if (o > h) o -= total;
+                else if (o < -h) o += total;
+                return o;
+            }
+
+            // Підвантажуємо сусідні фото наперед, щоб перемотка не мигала
+            function preloadNeighbors() {
+                if (!list.length) return;
+                [1, -1, 2].forEach(function (d) {
+                    const idx = (cur + d + total) % total;
+                    new Image().src = list[idx];
+                });
+            }
+
+            function layout() {
+                const phone = PHONE.matches;
+                slides.forEach(function (s, i) {
+                    const o = offset(i);
+                    const a = Math.abs(o);
+                    const scale = a === 0 ? 1 : (a === 1 ? 0.72 : 0.55);
+                    let opacity = 0;
+                    if (a === 0) opacity = 1;
+                    else if (a === 1 && !phone) opacity = 0.45;
+
+                    s.style.setProperty("--o", o);
+                    s.style.setProperty("--s", scale);
+                    s.style.opacity = opacity;
+                    s.style.zIndex = String(10 - Math.min(a, 9));
+                    s.style.pointerEvents = (a === 0 || (a === 1 && !phone)) ? "auto" : "none";
+                    s.classList.toggle("is-active", a === 0);
+                    s.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+                });
+
+                dots.forEach(function (d, i) {
+                    d.classList.toggle("is-active", i === cur);
+                    d.setAttribute("aria-current", i === cur ? "true" : "false");
+                });
+
+                preloadNeighbors();
+            }
+
+            function go(delta) {
+                if (total < 2) return;
+                cur = (cur + delta + total) % total;
+                layout();
+            }
+
+            function goTo(i) {
+                cur = i;
+                layout();
+            }
+
+            function build(key) {
+                list = GALLERIES[key] || [];
+                total = list.length;
+                cur = 0;
+                stage.innerHTML = "";
+                dotsEl.innerHTML = "";
+                slides = [];
+                dots = [];
+
+                list.forEach(function (src, i) {
+                    const s = document.createElement("div");
+                    s.className = "gal__slide";
+                    const img = document.createElement("img");
+                    img.src = src;
+                    img.alt = "";
+                    img.draggable = false;
+                    img.decoding = "async";
+                    if (i > 2) img.loading = "lazy";
+                    s.appendChild(img);
+                    s.addEventListener("click", function () {
+                        const o = offset(i);
+                        if (o !== 0) go(o);
+                    });
+                    stage.appendChild(s);
+                    slides.push(s);
+
+                    const d = document.createElement("button");
+                    d.type = "button";
+                    d.className = "gal__dot";
+                    d.setAttribute("aria-label", (i + 1) + " / " + total);
+                    d.addEventListener("click", function () { goTo(i); });
+                    dotsEl.appendChild(d);
+                    dots.push(d);
+                });
+
+                // Одне фото — стрілки й кружечки не потрібні
+                const single = total < 2;
+                btnPrev.style.display = single ? "none" : "";
+                btnNext.style.display = single ? "none" : "";
+                dotsEl.style.display = single ? "none" : "";
+            }
+
+            function open(key, trigger) {
+                clearTimeout(hideTimer);
+                lastFocus = trigger || null;
+
+                build(key);
+
+                btnClose.setAttribute("aria-label", t("gal_close"));
+                btnPrev.setAttribute("aria-label", t("gal_prev"));
+                btnNext.setAttribute("aria-label", t("gal_next"));
+
+                // Перша розкладка — без анімації, щоб фото не "літали" при відкритті
+                stage.classList.add("gal-no-anim");
+                layout();
+                void stage.offsetWidth;
+                stage.classList.remove("gal-no-anim");
+
+                root.classList.add("gal-open");
+                gal.classList.add("show");
+                gal.setAttribute("aria-hidden", "false");
+
+                setTimeout(function () {
+                    if (gal.classList.contains("show")) btnClose.focus({ preventScroll: true });
+                }, 420);
+            }
+
+            function close() {
+                gal.classList.remove("show");
+                gal.setAttribute("aria-hidden", "true");
+
+                hideTimer = setTimeout(function () {
+                    root.classList.remove("gal-open");
+                    stage.innerHTML = "";
+                    dotsEl.innerHTML = "";
+                    slides = [];
+                    dots = [];
+                }, 420);
+
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+
+            // Клік по картці (або по підпису внизу) відкриває її галерею
+            document.addEventListener("click", function (e) {
+                const card = e.target.closest(".team-item[data-gallery]");
+                if (!card) return;
+                e.preventDefault();
+                open(Number(card.getAttribute("data-gallery")), card);
+            });
+
+            // З клавіатури: Enter / пробіл на картці
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                const card = e.target.closest && e.target.closest(".team-item[data-gallery]");
+                if (!card || e.target !== card) return;
+                e.preventDefault();
+                open(Number(card.getAttribute("data-gallery")), card);
+            });
+
+            btnClose.addEventListener("click", close);
+            btnPrev.addEventListener("click", function () { go(-1); });
+            btnNext.addEventListener("click", function () { go(1); });
+
+            // Клік по темному фону поза фото / стрілками / кружечками — закриває
+            gal.addEventListener("click", function (e) {
+                if (e.target.closest(".gal__slide, .gal__arrow, .gal__dot, .gal__close")) return;
+                close();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (!gal.classList.contains("show")) return;
+                if (e.key === "Escape") close();
+                else if (e.key === "ArrowLeft") go(-1);
+                else if (e.key === "ArrowRight") go(1);
+            });
+
+            // Свайп пальцем (телефон)
+            let sx = 0, sy = 0, swiping = false;
+            stage.addEventListener("touchstart", function (e) {
+                if (e.touches.length !== 1) return;
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+                swiping = true;
+            }, { passive: true });
+
+            stage.addEventListener("touchend", function (e) {
+                if (!swiping) return;
+                swiping = false;
+                const t0 = e.changedTouches[0];
+                const dx = t0.clientX - sx;
+                const dy = t0.clientY - sy;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+            }, { passive: true });
+
+            // При зміні розміру (поворот телефону тощо) — перераховуємо
+            window.addEventListener("resize", function () {
+                if (gal.classList.contains("show")) layout();
             });
         })();
     </script>
