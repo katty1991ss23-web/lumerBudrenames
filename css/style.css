@@ -1631,7 +1631,7 @@ html:has(body.about-page) {
 .about-page .about-hero {
     display: block;
     width: 100%;
-    height: 590px;            /* ← міняйте це число: менше = нижча картинка */
+    height: 440px;            /* ← міняйте це число: менше = нижча картинка */
     object-fit: cover;        /* картинка не розтягується, а обрізається по краях */
     object-position: center;  /* яка частина видна: center / top / bottom */
 }
