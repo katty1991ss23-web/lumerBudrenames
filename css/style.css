@@ -2214,12 +2214,11 @@ html.gal-open {
     gap: 18px;
     padding: 20px 22px;
     border-radius: 24px;
-    background: linear-gradient(135deg, #f5b800 0%, #f5b800 55%, #f5b800 100%);
+    background: linear-gradient(135deg, #efca5a 0%, #efca5a 55%, #efca5a 100%);
     color: #1a1405;
     box-shadow: 0 18px 50px rgba(28, 192, 3, 0.45);
     transition: opacity .45s ease, transform .45s ease, visibility 0s linear 0s;
 }
-
 .promo-banner.is-hidden {
     opacity: 0;
     visibility: hidden;
