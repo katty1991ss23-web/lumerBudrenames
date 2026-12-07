@@ -184,7 +184,36 @@
                         <a href="#contact" class="btn btn-primary hero-cta py-3 px-5 animated slideInDown" data-cta="Головний екран (Інженерія): Зв'язатись з нами" data-i18n="hero_1_cta">Зв'язатись з нами</a>
                     </div>
                 </div>
+            <!-- Акційний банер (десктоп: справа зверху, закріплений; мобільний: поверх екрана з хрестиком) -->
+            <div id="promo-banner" class="promo-banner" role="complementary">
+                <button type="button" class="promo-banner__close" id="promo-close" aria-label="Закрити">
+                    <i class="fa fa-xmark"></i>
+                </button>
 
+                <svg class="promo-banner__gift" viewBox="0 0 96 96" aria-hidden="true">
+                    <rect x="14" y="42" width="68" height="44" rx="5" fill="#141619"/>
+                    <rect x="8" y="30" width="80" height="16" rx="5" fill="#2a2d33"/>
+                    <rect x="42" y="30" width="12" height="56" fill="#e53935"/>
+                    <path d="M48 30C30 8 12 16 26 28C34 33 44 31 48 30Z" fill="#e53935"/>
+                    <path d="M48 30C66 8 84 16 70 28C62 33 52 31 48 30Z" fill="#e53935"/>
+                    <circle cx="48" cy="30" r="5" fill="#c62828"/>
+                </svg>
+
+                <div class="promo-banner__body">
+                    <span class="promo-banner__tag" data-i18n="bn_tag">Річна акція</span>
+                    <h3 class="promo-banner__title" data-i18n="bn_title">Дизайн-проєкт в подарунок</h3>
+                    <div class="promo-banner__sub" data-i18n="bn_sub">До кінця року залишилось:</div>
+
+                    <div class="promo-banner__timer" aria-live="off">
+                        <div><b id="bn-d">00</b><small data-i18n="bn_d">дн</small></div>
+                        <div><b id="bn-h">00</b><small data-i18n="bn_h">год</small></div>
+                        <div><b id="bn-m">00</b><small data-i18n="bn_m">хв</small></div>
+                        <div><b id="bn-s">00</b><small data-i18n="bn_s">сек</small></div>
+                    </div>
+
+                    <a href="#contact" class="btn promo-banner__btn" data-cta="Банер: Дизайн-проєкт в подарунок" data-i18n="bn_btn">Дізнатися більше</a>
+                </div>
+            </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -746,40 +775,120 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
 
-    <!-- Navbar behaviour + Reviews controls -->
+        <!-- Navbar: активний розділ при скролі (десктоп), згортання шторки (моб), Reviews -->
     <script>
         (function () {
             const DESKTOP = window.matchMedia("(min-width: 992px)");
+            const panel = document.getElementById("navbarCollapse");
             const navLinks = document.querySelectorAll("#navbarCollapse .navbar-nav .nav-link");
 
-            // Клік по розділу: він стає активним, попередній повертається в звичайний стан
+            // Розділи в порядку на сторінці. href: null = блок без пункту в меню (тоді нічого не світиться)
+            const SECTIONS = [
+                { id: "service-turnkey", href: "#service-turnkey" },
+                { id: "service-design", href: "#service-design" },
+                { id: "service-build",  href: "#service-build" },
+                { id: "service-eng",    href: "#service-eng" },
+                { id: "calculator",     href: "#calculator" },
+                { id: "projects",       href: null },
+                { id: "reviews",        href: null },
+                { id: "contact",        href: "#contact" }
+            ];
+
+            function linkFor(href) {
+                return Array.prototype.find.call(navLinks, function (l) { return l.getAttribute("href") === href; }) || null;
+            }
+
+            function setActive(link) {
+                navLinks.forEach(function (l) { l.classList.remove("active"); });
+                if (link) link.classList.add("active");
+            }
+
+            // [SCROLL-SPY · ДЕСКТОП] меню саме перемикається під час скролу
+            let locking = false, idleT = null, ticking = false;
+
+            function update() {
+                if (!DESKTOP.matches) return;
+                const probe = window.innerHeight * 0.4;
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                let current = null;
+
+                if (atBottom) {
+                    current = linkFor("#contact");
+                } else {
+                    SECTIONS.forEach(function (s) {
+                        const el = document.getElementById(s.id);
+                        if (el && el.getBoundingClientRect().top <= probe) {
+                            current = s.href ? linkFor(s.href) : null;
+                        }
+                    });
+                }
+                setActive(current);   // на самому верху (hero) — нічого не активне
+            }
+
+            function release() { locking = false; update(); }
+
+            // Під час прокрутки після кліку по меню не "мигаємо" проміжними розділами
             navLinks.forEach(function (link) {
                 link.addEventListener("click", function () {
-                    navLinks.forEach(function (l) { l.classList.remove("active"); });
-                    link.classList.add("active");
+                    setActive(link);
+                    locking = true;
+                    clearTimeout(idleT);
+                    idleT = setTimeout(release, 300);
                 });
             });
 
-            // [MOBILE] Після вибору розділу меню згортається
-            // (перемикач мови меню не закриває)
+            window.addEventListener("scroll", function () {
+                if (locking) {
+                    clearTimeout(idleT);
+                    idleT = setTimeout(release, 180);
+                    return;
+                }
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function () { ticking = false; update(); });
+            }, { passive: true });
+
+            window.addEventListener("resize", update);
+            window.addEventListener("load", update);
+            update();
+
+            // [MOBILE] Після вибору розділу меню згортається (перемикач мови не закриває)
             document.addEventListener("click", function (e) {
                 if (DESKTOP.matches) return;
                 const link = e.target.closest("#navbarCollapse a");
                 if (!link || link.hasAttribute("data-lang")) return;
-                const panel = document.getElementById("navbarCollapse");
                 if (panel && panel.classList.contains("show")) {
                     const inst = bootstrap.Collapse.getInstance(panel) || new bootstrap.Collapse(panel, { toggle: false });
                     inst.hide();
                 }
             });
 
-            // [ВІДГУКИ] Стрілки ‹ › для ручного гортання (десктоп + мобільні)
+            // [MOBILE] Шторку можна згорнути свайпом пальця вгору
+            let sx = 0, sy = 0;
+            panel.addEventListener("touchstart", function (e) {
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+            }, { passive: true });
+
+            panel.addEventListener("touchend", function (e) {
+                if (DESKTOP.matches || !panel.classList.contains("show")) return;
+                const t = e.changedTouches[0];
+                const dy = t.clientY - sy, dx = t.clientX - sx;
+                const atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
+                if (dy < -50 && Math.abs(dy) > Math.abs(dx) * 1.2 && atEnd) {
+                    const inst = bootstrap.Collapse.getInstance(panel) || new bootstrap.Collapse(panel, { toggle: false });
+                    inst.hide();
+                }
+            }, { passive: true });
+
+            // [ВІДГУКИ] Стрілки ‹ › для ручного гортання
             $(function () {
                 const $carousel = $(".testimonial-carousel");
                 $("#reviews-prev").on("click", function () { $carousel.trigger("prev.owl.carousel", [400]); });
                 $("#reviews-next").on("click", function () { $carousel.trigger("next.owl.carousel", [400]); });
             });
         })();
+    
     </script>
 
     <!-- Language Switcher (UA / EN) -->
@@ -1713,7 +1822,88 @@
             });
         })();
     </script>
+    <!-- Акційний банер: таймер до кінця року, зникає після відправки даних, при оновленні сторінки з'являється знову -->
+    <script>
+        (function () {
+            const banner = document.getElementById("promo-banner");
+            if (!banner) return;
 
+            const MOBILE = window.matchMedia("(max-width: 991.98px)");
+            const el = {
+                d: document.getElementById("bn-d"), h: document.getElementById("bn-h"),
+                m: document.getElementById("bn-m"), s: document.getElementById("bn-s")
+            };
+            const pad = function (n) { return String(n).padStart(2, "0"); };
+
+            // Кінець поточного року. Коли рік змінюється, автоматично рахуємо до кінця нового (відлік починається заново)
+            function tick() {
+                const now = new Date();
+                const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
+                const ms = Math.max(0, end - now);
+                el.d.textContent = pad(Math.floor(ms / 864e5));
+                el.h.textContent = pad(Math.floor(ms / 36e5) % 24);
+                el.m.textContent = pad(Math.floor(ms / 6e4) % 60);
+                el.s.textContent = pad(Math.floor(ms / 1e3) % 60);
+            }
+            tick();
+            setInterval(tick, 1000);
+
+            function hide() { banner.classList.add("is-hidden"); }
+
+            // Мобільний: банер з'являється через мить, є хрестик
+            if (MOBILE.matches) {
+                banner.classList.add("is-hidden");
+                setTimeout(function () { banner.classList.remove("is-hidden"); }, 1500);
+            }
+            document.getElementById("promo-close").addEventListener("click", hide);
+
+            // Дані відправлено (модалка або калькулятор) — банер зникає до наступного оновлення сторінки
+            const origFetch = window.fetch;
+            window.fetch = function () {
+                const p = origFetch.apply(this, arguments);
+                try {
+                    if (String(arguments[0]).indexOf("web3forms") > -1) {
+                        p.then(function (r) { return r.clone().json(); })
+                         .then(function (j) { if (j && j.success) hide(); })
+                         .catch(function () {});
+                    }
+                } catch (e) {}
+                return p;
+            };
+        })();
+    </script>
+
+    <!-- Мобільний: картки "Реалізовані проєкти" гортаються, під ними кружечки -->
+    <script>
+        (function () {
+            const row = document.querySelector(".cards-row");
+            if (!row) return;
+            const items = Array.prototype.slice.call(row.children);
+
+            const wrap = document.createElement("div");
+            wrap.className = "cards-dots";
+            const dots = items.map(function (_, i) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "cards-dot";
+                b.setAttribute("aria-label", (i + 1) + " / " + items.length);
+                b.addEventListener("click", function () {
+                    row.scrollTo({ left: i * row.clientWidth, behavior: "smooth" });
+                });
+                wrap.appendChild(b);
+                return b;
+            });
+            row.parentNode.insertBefore(wrap, row.nextSibling);
+
+            function sync() {
+                const i = Math.max(0, Math.min(items.length - 1, Math.round(row.scrollLeft / row.clientWidth)));
+                dots.forEach(function (d, k) { d.classList.toggle("is-active", k === i); });
+            }
+            row.addEventListener("scroll", sync, { passive: true });
+            window.addEventListener("resize", sync);
+            sync();
+        })();
+    </script>
 </body>
 
 </html>
