@@ -2219,6 +2219,7 @@ html.gal-open {
     box-shadow: 0 18px 50px rgba(28, 192, 3, 0.45);
     transition: opacity .45s ease, transform .45s ease, visibility 0s linear 0s;
 }
+
 .promo-banner.is-hidden {
     opacity: 0;
     visibility: hidden;
@@ -2302,7 +2303,7 @@ html.gal-open {
     display: block;
     width: 100%;
     padding: 9px 22px;
-    background: #22a392 !important;
+    background: #30447a !important;
     border: 2px solid #f1f2f4 !important;
     color: #fff !important;
     font-size: 14px;
@@ -2375,7 +2376,7 @@ html.gal-open {
     margin-left: auto;
     margin-right: auto;
     padding: 9px 22px;
-    background: #22a392 !important;
+    background: #364c7e !important;
     border: 2px solid #f1f2f4 !important;
     color: #fff !important;
     font-size: 14px;
