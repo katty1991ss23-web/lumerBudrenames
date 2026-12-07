@@ -2197,3 +2197,217 @@ html.gal-open {
         height: 1.6rem;
     }
 }
+/* =====================================================================
+16. АКЦІЙНИЙ БАНЕР (index.html, у hero-каруселі)
+   Десктоп ≥ 992px: жовтий банер справа зверху, закріплений при гортанні каруселі, є хрестик.
+   Моб ≤ 991.98px: картка поверх екрана знизу, CTA по центру в стилях десктопу, є хрестик.
+   Розмір: width; позиція: top / right
+   ===================================================================== */
+.promo-banner {
+    position: absolute;
+    top: 128px;
+    right: 28px;
+    z-index: 6;
+    width: min(470px, calc(100% - 56px));
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #096b7a 0%, #d3e344 55%, #f5b800 100%);
+    color: #1a1405;
+    box-shadow: 0 18px 50px rgba(28, 192, 3, 0.45);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear 0s;
+}
+
+.promo-banner.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px);
+    pointer-events: none;
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+}
+
+.promo-banner__gift {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+}
+
+.promo-banner__body { min-width: 0; }
+
+.promo-banner__tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    background: #d63a3a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.promo-banner__title {
+    margin: 8px 0 4px;
+    padding-right: 26px;
+    color: #1a1405;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.promo-banner__sub {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: .8;
+}
+
+/* Обгортка CTA (таймер + кнопка) — на десктопі ширина підганяється під таймер */
+.promo-banner__cta {
+    display: inline-flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.promo-banner__timer {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0 12px;
+}
+
+.promo-banner__timer > div {
+    min-width: 46px;
+    padding: 5px 6px 4px;
+    border-radius: 10px;
+    background: #141619;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.promo-banner__timer b {
+    display: block;
+    color: #ffd75e;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.promo-banner__timer small {
+    color: rgba(255, 255, 255, .65);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.promo-banner__btn {
+    display: block;
+    width: 100%;
+    padding: 9px 22px;
+    background: #22a392 !important;
+    border: 2px solid #f1f2f4 !important;
+    color: #fff !important;
+    font-size: 14px;
+    text-align: center;
+}
+
+.promo-banner__btn:hover {
+    background: transparent !important;
+    color: #141619 !important;
+}
+
+/* Хрестик виходу з банера */
+.promo-banner__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1a1405;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.promo-banner__close:hover,
+.promo-banner__close:focus-visible {
+    background: rgba(20, 22, 25, .1);
+    outline: none;
+}
+
+@media (max-width: 991.98px) {
+    .promo-banner {
+        position: fixed;
+        top: auto;
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        width: auto;
+        z-index: 1040;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 16px 14px;
+        border-radius: 22px;
+    }
+
+    .promo-banner.is-hidden { transform: translateY(30px); }
+
+    .promo-banner__gift { width: 64px; height: 64px; }
+    .promo-banner__title { font-size: 18px; padding-right: 0; }
+
+    /* CTA по центру мобільного банера */
+    .promo-banner__cta {
+        align-items: center;
+        width: auto;
+    }
+
+    .promo-banner__btn {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 9px 22px;
+    background: #22a392 !important;
+    border: 2px solid #f1f2f4 !important;
+    color: #fff !important;
+    font-size: 14px;
+    text-align: center;
+}
+
+    .promo-banner__close {
+        top: 6px;
+        right: 6px;
+    }
+}
+@media (max-width: 991.98px) {
+    .promo-banner__body {
+        width: 100%;
+    }
+
+    .promo-banner__timer {
+        justify-content: center;
+        width: 100%;
+    }
+}
+/* =====================================================================
+18. ФУТЕР · ДЕСКТОП: іконки соцмереж такі самі, як у хедері (32px). Мобільна версія не змінена
+   ===================================================================== */
+@media (min-width: 992px) {
+    .footer-social { gap: 8px; }
+
+    .footer-social .btn.btn-lg-square {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        font-size: .875rem;
+    }
+}
