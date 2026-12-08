@@ -2530,3 +2530,329 @@ html.gal-open {
         border-color: var(--lb-social-border-hover) !important;
     }
 }
+
+
+/* =====================================================================
+   ПРЯМА ПАНЕЛЬ КОЛЬОРІВ (вставляти в самий кінець style.css)
+   Міняй кольори прямо у властивостях нижче:
+   #ffffff  |  rgba(255, 255, 255, .5)  |  transparent
+   ===================================================================== */
+
+/* ---------- ЛОГОТИП ---------- */
+.navbar .navbar-brand h2 { color: #ffffff !important; }
+.navbar .navbar-brand:hover h2 { color: #ffffff !important; }
+.footer-logo { color: #ffffff !important; }
+.footer-logo-link:hover .footer-logo { color: #ffffff !important; }
+
+/* ---------- ШАПКА ---------- */
+.navbar {
+    background: rgba(20, 22, 25, .65);
+    border-bottom-color: rgba(255, 255, 255, .08);
+}
+@media (max-width: 991.98px) {
+    .navbar { background: rgba(20, 22, 25, .96); }
+}
+
+/* ---------- ПУНКТИ МЕНЮ ---------- */
+.navbar .navbar-nav .nav-link { color: #ffffff; }
+.navbar .navbar-nav .nav-link.active { color: #2bb3a3; }
+@media (min-width: 992px) and (hover: hover) {
+    .navbar .navbar-nav .nav-link:hover { color: #2bb3a3; }
+}
+@media (max-width: 991.98px) {
+    .navbar .navbar-nav { border-top-color: rgba(255, 255, 255, .15); }
+    .navbar .navbar-nav .nav-link { border-bottom-color: rgba(255, 255, 255, .06); }
+}
+
+/* ---------- МОВА UA / EN ---------- */
+.lang-switch .lang-link { color: #ffffff; }
+.lang-switch .lang-link.active { color: #2bb3a3; }
+.lang-switch .lang-sep { color: rgba(255, 255, 255, .3); }
+@media (hover: hover) {
+    .lang-switch .lang-link:hover { color: #2bb3a3; }
+}
+
+/* ---------- БУРГЕР І ТАБЛЕТКИ МОВИ (мобільні) ---------- */
+@media (max-width: 991.98px) {
+    .navbar .navbar-toggler {
+        border-color: rgba(255, 255, 255, .25);
+        background-color: transparent;
+    }
+    .navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 .2rem rgba(43, 179, 163, .35);
+    }
+    .navbar .mobile-lang .lang-pill {
+        color: #2bb3a3;
+        border-color: #2bb3a3;
+        background: transparent;
+    }
+    .navbar .mobile-lang .lang-pill.active {
+        color: #0c0f12;
+        background: #2bb3a3;
+        border-color: #2bb3a3;
+    }
+}
+
+/* ---------- ГОЛОВНА КНОПКА CTA ---------- */
+.btn-primary {
+    background-color: #379398 !important;
+    background-image: linear-gradient(115deg,
+        transparent 20%,
+        rgba(255, 255, 255, .08) 38%,
+        rgba(255, 255, 255, .42) 50%,
+        rgba(255, 255, 255, .08) 62%,
+        transparent 80%) !important;
+    border-color: #2bb3a3 !important;
+    color: #0e1114 !important;
+    box-shadow: 0 4px 18px rgba(43, 179, 163, .25);
+}
+.btn-primary:hover {
+    background-color: #34cbb9 !important;
+    border-color: #34cbb9 !important;
+    color: #090c0e !important;
+    box-shadow: 0 6px 24px rgba(52, 203, 185, .45);
+}
+.btn-primary:active {
+    background-color: #34cbb9 !important;
+    box-shadow: 0 2px 10px rgba(43, 179, 163, .3);
+}
+.btn:disabled,
+.calc-submit:disabled { opacity: .65; }
+
+/* ---------- КОНТУРНА КНОПКА ---------- */
+.btn-outline-primary {
+    color: #379398  !important;
+    border-color: #379398  !important;
+    background-color: transparent;
+}
+.btn-outline-primary:hover {
+    background-color: #2bb3a3 !important;
+    border-color: #2bb3a3 !important;
+    color: #0e1114 !important;
+}
+
+/* ---------- ЖОВТА КНОПКА «В ПОДАРУНОК» ---------- */
+.btn.btn-gift {
+    background-color: #ffc933 !important;
+    border-color: #ffc933 !important;
+    color: #1a1405 !important;
+    box-shadow: 0 4px 18px rgba(255, 201, 51, .25);
+}
+.btn.btn-gift:hover {
+    background-color: #ffd75e !important;
+    border-color: #ffd75e !important;
+    color: #1a1405 !important;
+    box-shadow: 0 6px 24px rgba(255, 215, 94, .45);
+}
+
+/* ---------- ІКОНКИ СОЦМЕРЕЖ ---------- */
+.navbar .d-lg-flex .btn-sm,
+.footer-social .btn {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    background-color: transparent !important;
+}
+.navbar .d-lg-flex .btn-sm:hover {
+    color: #bbdeda !important;
+    border-color: #2bb3a3 !important;
+    background-color: #2bb3a3 !important;
+}
+.footer-social .btn:hover {
+    color: #0e1114 !important;
+    border-color: #2bb3a3 !important;
+    background-color: #2bb3a3 !important;
+}
+
+/* ---------- КНОПКА «НАГОРУ» ---------- */
+.btn.back-to-top {
+    color: #2bb3a3 !important;
+    border-color: #2bb3a3 !important;
+    background-color: transparent !important;
+}
+.btn.back-to-top:hover {
+    color: #0e1114 !important;
+    border-color: #2bb3a3 !important;
+    background-color: #2bb3a3 !important;
+}
+
+/* ---------- ПОЛЯ ВВОДУ ---------- */
+.calc-input {
+    background-color: #141619;
+    border-color: rgba(255, 255, 255, .15);
+    color: #ffffff;
+}
+.calc-input::placeholder { color: rgba(255, 255, 255, .4); }
+.calc-input:hover {
+    background-color: rgba(255, 255, 255, .04);
+    border-color: #2bb3a3;
+    color: #7ee8db;
+}
+.calc-input:focus,
+.calc-input:focus-visible {
+    background-color: #1c1f24;
+    border-color: #2bb3a3;
+    color: #ffffff;
+    box-shadow: 0 0 0 .2rem rgba(43, 179, 163, .25);
+}
+.calc-input.is-invalid {
+    border-color: #e5675f;
+    box-shadow: 0 0 0 .2rem rgba(229, 103, 95, .18);
+}
+.calc-field label { color: #ffffff; }
+.calc-field:hover label,
+.calc-field:focus-within label { color: #2bb3a3; }
+.calc-status.is-ok { color: #2bb3a3; }
+.calc-status.is-error { color: #ff8f86; }
+
+/* ---------- ПОЛЕ-СПИСОК «Тип нерухомості» ---------- */
+.calc-select {
+    background-color: #1c1f24;
+    border-color: rgba(255, 255, 255, .14);
+}
+.calc-select,
+.calc-select:hover,
+.calc-select:focus,
+.calc-select:focus-visible,
+.calc-select:active,
+.lb-select__btn { color: #ffffff !important; }
+.calc-select:hover {
+    background-color: rgba(255, 255, 255, .08);
+    border-color: #2bb3a3;
+}
+.calc-select:focus,
+.calc-select:focus-visible {
+    background-color: #1c1f24;
+    border-color: #2bb3a3;
+    box-shadow: 0 0 0 .2rem rgba(43, 179, 163, .25);
+}
+
+/* ---------- ВИПАДНИЙ СПИСОК ---------- */
+.lb-select__list {
+    background: #1c1f24;
+    border-color: rgba(255, 255, 255, .15);
+}
+.lb-select__list li { color: #ffffff; }
+.lb-select__list li.is-active {
+    background: rgba(43, 179, 163, .18);
+    color: #ffffff;
+}
+.lb-select__list li.is-selected { color: #2bb3a3; }
+
+/* ---------- ЗАГОЛОВКИ СЕКЦІЙ ---------- */
+.title .title-left h5,
+.title .title-center h5,
+.title .title-right h5 { color: #2bb3a3; }
+
+.title .title-left h5::after,
+.title .title-center h5::before,
+.title .title-center h5::after,
+.title .title-right h5::before,
+.title .title-left h1,
+.title .title-center h1,
+.title .title-right h1 { border-bottom-color: rgba(255, 255, 255, .25); }
+
+/* ---------- ГОЛОВНИЙ ЕКРАН (hero) ---------- */
+.carousel-caption { background: rgba(16, 18, 22, .65); }
+.carousel-control-prev,
+.carousel-control-next,
+.reviews-arrow { opacity: .5; }
+.carousel-control-prev:hover,
+.carousel-control-next:hover,
+.reviews-arrow:hover,
+.reviews-arrow:focus { opacity: .9; }
+
+/* ---------- КАРТКИ «РЕАЛІЗОВАНІ ПРОЄКТИ» ---------- */
+.team-item .team-name { background: rgba(20, 22, 25, .85); }
+.team-item .team-name h5 { color: #ffffff; }
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+    .team-item:hover { transform: scale(.97); }
+    .team-item:hover .team-body img { filter: brightness(.65); }
+}
+
+/* ---------- ФУТЕР ---------- */
+.footer { border-top-color: rgba(255, 255, 255, .08); }
+.footer-info {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .1);
+}
+.footer-info li { color: #ffffff; }
+.footer-info li > i { color: #2bb3a3; }
+.footer-info a { color: #ffffff; }
+.footer-info a:hover { color: #7ee8db; }
+.footer-map { border-color: rgba(255, 255, 255, .1); }
+
+/* ---------- МОДАЛЬНЕ ВІКНО ---------- */
+.cta-modal { background: rgba(8, 9, 11, .86); }
+.cta-modal__dialog {
+    background: #1c1f24;
+    border-color: rgba(255, 255, 255, .1);
+}
+.cta-modal__logo { color: #ebf0ef !important; }
+.cta-modal__sub { color: rgba(255, 255, 255, .7); }
+.cta-modal__close { color: rgba(255, 255, 255, .6); }
+.cta-modal__close:hover,
+.cta-modal__close:focus-visible {
+    color: #2bb3a3;
+    background: rgba(255, 255, 255, .06);
+}
+
+/* ---------- АКЦІЙНИЙ БАНЕР ---------- */
+.promo-banner {
+    background: linear-gradient(135deg, #efca5a 0%, #efca5a 100%);
+    color: #1a1405;
+    box-shadow: 0 18px 50px rgba(28, 192, 3, .45);
+}
+.promo-banner__tag {
+    background: #d63a3a;
+    color: #ffffff;
+}
+.promo-banner__title,
+.promo-banner__sub { color: #1a1405; }
+.promo-banner__timer > div { background: #141619; }
+.promo-banner__timer b { color: #ffd75e; }
+.promo-banner__timer small { color: rgba(255, 255, 255, .65); }
+.promo-banner__btn {
+    background: #30447a !important;
+    border-color: #f1f2f4 !important;
+    color: #ffffff !important;
+}
+@media (max-width: 991.98px) {
+    .promo-banner__btn { background: #364c7e !important; }
+}
+.promo-banner__btn:hover {
+    background: transparent !important;
+    border-color: #f1f2f4 !important;
+    color: #141619 !important;
+}
+.promo-banner__close { color: #1a1405; }
+.promo-banner__close:hover,
+.promo-banner__close:focus-visible { background: rgba(20, 22, 25, .1); }
+
+/* ---------- ГАЛЕРЕЯ ФОТО ---------- */
+.gal__dot { background: rgba(255, 255, 255, .3); }
+.gal__dot.is-active { background: #2bb3a3; }
+@media (hover: hover) {
+    .gal__dot:hover { background: rgba(255, 255, 255, .6); }
+    .gal__dot.is-active:hover { background: #2bb3a3; }
+}
+.gal__close {
+    color: rgba(255, 255, 255, .8);
+    background: rgba(255, 255, 255, .08);
+}
+.gal__close:hover,
+.gal__close:focus-visible {
+    color: #2bb3a3;
+    background: rgba(255, 255, 255, .14);
+}
+@media (min-width: 768px) {
+    .gal { background: #08090b; }
+    .gal__arrow { background: rgba(255, 255, 255, .08); }
+    .gal__arrow:hover,
+    .gal__arrow:focus-visible { background: rgba(43, 179, 163, .22); }
+}
+@media (max-width: 767.98px) {
+    .gal { background: rgba(8, 9, 11, .92); }
+    .gal__arrow { background: rgba(8, 9, 11, .55); }
+    .gal__arrow:hover,
+    .gal__arrow:focus-visible { background: rgba(8, 9, 11, .55); }
+}
